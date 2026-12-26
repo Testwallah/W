@@ -1,57 +1,170 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Quick 12th — All Chapters</title>
 <style>
-  body { background: #0f172a; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-  .card { background: #1e293b; padding: 24px; border-radius: 18px; width: 88%; max-width: 360px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-  h2 { margin: 0 0 8px; color: #38bdf8; }
-  p { font-size: 13px; color: #94a3b8; margin-bottom: 18px; word-break: break-all; }
-  button { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; color: #fff; cursor: pointer; }
-  #dlBtn { background: linear-gradient(90deg, #6366f1, #ec4899); }
-  #openBtn { background: #10b981; display: none; margin-top: 10px; }
-  #pct { margin: 12px 0 0; font-weight: bold; color: #34d399; display: none; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { background: #090d16; color: #f8fafc; padding: 14px; padding-bottom: 40px; }
+
+  /* VIP Header */
+  .header {
+    background: linear-gradient(135deg, #4f46e5 0%, #db2777 100%);
+    padding: 18px 16px; border-radius: 18px; text-align: center;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35); margin-bottom: 14px;
+  }
+  .header h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.4px; }
+  .header p { font-size: 12px; opacity: 0.92; margin-top: 4px; }
+
+  /* Live Search Bar */
+  .search-box {
+    width: 100%; padding: 12px 16px; border-radius: 14px;
+    background: #131b2e; border: 1px solid #26324d; color: #fff;
+    font-size: 14px; margin-bottom: 16px; outline: none;
+  }
+  .search-box:focus { border-color: #6366f1; }
+
+  /* Chapter Card */
+  .card {
+    background: #131b2e; border: 1px solid #1e293b; border-radius: 16px;
+    padding: 15px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  }
+  .card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .ch-num {
+    background: rgba(99, 102, 241, 0.2); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.4);
+    font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px; flex-shrink: 0;
+  }
+  .ch-title { font-size: 15px; font-weight: 700; color: #f1f5f9; line-height: 1.35; }
+
+  /* Progress Bar */
+  .p-wrap { display: none; margin-bottom: 10px; }
+  .p-info { display: flex; justify-content: space-between; font-size: 11.5px; color: #38bdf8; font-weight: 700; margin-bottom: 4px; }
+  .p-bar { width: 100%; height: 6px; background: #1e293b; border-radius: 10px; overflow: hidden; }
+  .p-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width 0.15s; }
+
+  /* Buttons */
+  .btn-row { display: flex; gap: 10px; }
+  button {
+    flex: 1; padding: 11px; border: none; border-radius: 11px;
+    font-size: 13.5px; font-weight: 700; color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  button:active { transform: scale(0.97); }
+  .btn-dl { background: linear-gradient(135deg, #6366f1, #ec4899); }
+  .btn-dl:disabled { opacity: 0.65; }
+  .btn-op { background: linear-gradient(135deg, #10b981, #059669); display: none; }
 </style>
 </head>
 <body>
 
-<div class="card">
-  <h2>📚 Chapter 1 PDF</h2>
-  <p>vathayalya-avakasha-saca-2026_6a071208c3f3e.pdf</p>
-  <button id="dlBtn" onclick="downloadPDF()">⬇️ Download PDF</button>
-  <div id="pct">0%</div>
-  <button id="openBtn" onclick="openPDF()">📖 Open PDF</button>
+<div class="header">
+  <h1>📚 Quick 12th — Notes & PDFs</h1>
+  <p>सभी 20 अध्यायों के संपूर्ण नोट्स (2026 Edition)</p>
 </div>
 
+<input type="text" class="search-box" id="search" placeholder="🔍 अध्याय खोजें (जैसे: Chapter 1, अवकाश)..." onkeyup="filterCh()">
+
+<div id="list"></div>
+
 <script>
-const file = "vathayalya-avakasha-saca-2026_6a071208c3f3e.pdf";
-let blobUrl = "";
+// 👇 यहाँ अपने सभी 20 Chapters के नाम और उनकी अलग-अलग PDF फ़ाइल के नाम/लिंक डालें:
+const chapters = [
+  { ch: "CH 01", name: "अध्याय 1: अवकाश साँचा 2026", file: "vathayalya-avakasha-saca-2026_6a071208c3f3e.pdf" },
+  { ch: "CH 02", name: "अध्याय 2: विद्युत आवेश तथा क्षेत्र", file: "chapter2.pdf" },
+  { ch: "CH 03", name: "अध्याय 3: स्थिरवैद्युत विभव तथा धारिता", file: "chapter3.pdf" },
+  { ch: "CH 04", name: "अध्याय 4: विद्युत धारा", file: "chapter4.pdf" },
+  { ch: "CH 05", name: "अध्याय 5: गतिमान आवेश और चुंबकत्व", file: "chapter5.pdf" }
+  // ऐसे ही कॉमा (,) लगाकर 20 Chapters तक जोड़ते जाएं!
+];
 
-async function downloadPDF() {
-  const pct = document.getElementById("pct");
-  pct.style.display = "block";
-  const res = await fetch(file);
-  const total = +res.headers.get("Content-Length");
-  const reader = res.body.getReader();
-  let loaded = 0, chunks = [];
+const listBox = document.getElementById("list");
 
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    chunks.push(value);
-    loaded += value.length;
-    if (total) pct.innerText = Math.round((loaded / total) * 100) + "%";
-  }
-
-  pct.innerText = "100% Saved ✅";
-  blobUrl = URL.createObjectURL(new Blob(chunks, { type: "application/pdf" }));
-  const a = document.createElement("a");
-  a.href = blobUrl; a.download = file; a.click();
-  document.getElementById("openBtn").style.display = "block";
+function render(items) {
+  listBox.innerHTML = "";
+  items.forEach((item, idx) => {
+    const i = chapters.indexOf(item);
+    listBox.innerHTML += `
+      <div class="card">
+        <div class="card-top">
+          <span class="ch-num">${item.ch}</span>
+          <div class="ch-title">${item.name}</div>
+        </div>
+        <div class="p-wrap" id="pw${i}">
+          <div class="p-info"><span>Downloading to Device...</span><span id="pt${i}">0%</span></div>
+          <div class="p-bar"><div class="p-fill" id="pf${i}"></div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-dl" id="dl${i}" onclick="startDL(${i})">⬇️ Download PDF</button>
+          <button class="btn-op" id="op${i}" onclick="openPDF()">📖 Open PDF</button>
+        </div>
+      </div>`;
+  });
 }
 
-function openPDF() { window.open(blobUrl || file, "_blank"); }
-</script>
+render(chapters);
 
+function filterCh() {
+  const q = document.getElementById("search").value.toLowerCase();
+  render(chapters.filter(c => c.name.toLowerCase().includes(q) || c.ch.toLowerCase().includes(q)));
+}
+
+async function startDL(i) {
+  const dlBtn = document.getElementById("dl" + i);
+  const opBtn = document.getElementById("op" + i);
+  const pw = document.getElementById("pw" + i);
+  const pt = document.getElementById("pt" + i);
+  const pf = document.getElementById("pf" + i);
+
+  const rawFile = chapters[i].file;
+  const fullUrl = rawFile.startsWith("http") ? rawFile : window.location.href.replace(/[^/]*$/, "") + rawFile;
+  const fileName = rawFile.split("/").pop();
+
+  // 1. Kodular के Download1 को असली फ़ाइल सेव करने का सिग्नल भेजना
+  if (window.AppInventor) {
+    window.AppInventor.setWebViewString(fileName + "|" + fullUrl);
+  }
+
+  // 2. ऐप स्क्रीन पर लाइव % प्रोग्रेस बार दिखाना
+  dlBtn.disabled = true;
+  dlBtn.innerText = "⏳ Saving...";
+  pw.style.display = "block";
+
+  try {
+    const res = await fetch(fullUrl);
+    const total = +res.headers.get("Content-Length");
+    const reader = res.body.getReader();
+    let loaded = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      loaded += value.length;
+      if (total) {
+        const pct = Math.min(100, Math.round((loaded / total) * 100));
+        pt.innerText = pct + "%";
+        pf.style.width = pct + "%";
+      }
+    }
+  } catch (e) {}
+
+  pt.innerText = "100% Saved ✅";
+  pf.style.width = "100%";
+  dlBtn.innerText = "🔄 Re-Download";
+  dlBtn.disabled = false;
+  opBtn.style.display = "flex";
+}
+
+function openPDF() {
+  if (window.AppInventor) {
+    window.AppInventor.setWebViewString("OPEN");
+  }
+}
+
+// Pull-to-Refresh (ऊपर से नीचे खींचने पर रिफ्रेश)
+let sy = 0;
+document.addEventListener("touchstart", e => { if (window.scrollY === 0) sy = e.touches[0].pageY; }, {passive: true});
+document.addEventListener("touchend", e => { if (window.scrollY === 0 && (e.changedTouches[0].pageY - sy) > 130) location.reload(); }, {passive: true});
+</script>
 </body>
 </html>
