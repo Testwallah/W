@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { background: #0f172a; color: #fff; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+  .card { background: #1e293b; padding: 24px; border-radius: 18px; width: 88%; max-width: 360px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+  h2 { margin: 0 0 8px; color: #38bdf8; }
+  p { font-size: 13px; color: #94a3b8; margin-bottom: 18px; word-break: break-all; }
+  button { width: 100%; padding: 13px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; color: #fff; cursor: pointer; }
+  #dlBtn { background: linear-gradient(90deg, #6366f1, #ec4899); }
+  #openBtn { background: #10b981; display: none; margin-top: 10px; }
+  #pct { margin: 12px 0 0; font-weight: bold; color: #34d399; display: none; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>📚 Chapter 1 PDF</h2>
+  <p>vathayalya-avakasha-saca-2026_6a071208c3f3e.pdf</p>
+  <button id="dlBtn" onclick="downloadPDF()">⬇️ Download PDF</button>
+  <div id="pct">0%</div>
+  <button id="openBtn" onclick="openPDF()">📖 Open PDF</button>
+</div>
+
+<script>
+const file = "vathayalya-avakasha-saca-2026_6a071208c3f3e.pdf";
+let blobUrl = "";
+
+async function downloadPDF() {
+  const pct = document.getElementById("pct");
+  pct.style.display = "block";
+  const res = await fetch(file);
+  const total = +res.headers.get("Content-Length");
+  const reader = res.body.getReader();
+  let loaded = 0, chunks = [];
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    loaded += value.length;
+    if (total) pct.innerText = Math.round((loaded / total) * 100) + "%";
+  }
+
+  pct.innerText = "100% Saved ✅";
+  blobUrl = URL.createObjectURL(new Blob(chunks, { type: "application/pdf" }));
+  const a = document.createElement("a");
+  a.href = blobUrl; a.download = file; a.click();
+  document.getElementById("openBtn").style.display = "block";
+}
+
+function openPDF() { window.open(blobUrl || file, "_blank"); }
+</script>
+
+</body>
+</html>
