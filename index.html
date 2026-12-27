@@ -3,39 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Quick 12th — All Chapters</title>
+<title>Class 12th Maths — All Chapters Notes & PDFs</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
-  body { background: #090d16; color: #f8fafc; padding: 14px; padding-bottom: 40px; }
+  body { background: #090d16; color: #f8fafc; padding: 14px; padding-bottom: 45px; }
 
   /* VIP Header */
   .header {
-    background: linear-gradient(135deg, #4f46e5 0%, #db2777 100%);
-    padding: 18px 16px; border-radius: 18px; text-align: center;
-    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.35); margin-bottom: 14px;
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+    padding: 20px 16px; border-radius: 18px; text-align: center;
+    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.4); margin-bottom: 14px;
   }
   .header h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.4px; }
-  .header p { font-size: 12px; opacity: 0.92; margin-top: 4px; }
+  .header p { font-size: 12.5px; opacity: 0.94; margin-top: 5px; }
 
   /* Live Search Bar */
   .search-box {
-    width: 100%; padding: 12px 16px; border-radius: 14px;
-    background: #131b2e; border: 1px solid #26324d; color: #fff;
-    font-size: 14px; margin-bottom: 16px; outline: none;
+    width: 100%; padding: 13px 16px; border-radius: 14px;
+    background: #131b2e; border: 1.5px solid #26324d; color: #fff;
+    font-size: 14px; margin-bottom: 16px; outline: none; transition: 0.2s;
   }
-  .search-box:focus { border-color: #6366f1; }
+  .search-box:focus { border-color: #818cf8; box-shadow: 0 0 12px rgba(99, 102, 241, 0.25); }
 
   /* Chapter Card */
   .card {
     background: #131b2e; border: 1px solid #1e293b; border-radius: 16px;
-    padding: 15px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    padding: 15px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.28);
   }
   .card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .ch-num {
-    background: rgba(99, 102, 241, 0.2); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.4);
+    background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);
     font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px; flex-shrink: 0;
   }
-  .ch-title { font-size: 15px; font-weight: 700; color: #f1f5f9; line-height: 1.35; }
+  .ch-title { font-size: 15px; font-weight: 700; color: #f1f5f9; line-height: 1.38; }
 
   /* Progress Bar */
   .p-wrap { display: none; margin-bottom: 10px; }
@@ -49,9 +49,10 @@
     flex: 1; padding: 11px; border: none; border-radius: 11px;
     font-size: 13.5px; font-weight: 700; color: #fff; cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.12s;
   }
-  button:active { transform: scale(0.97); }
-  .btn-dl { background: linear-gradient(135deg, #6366f1, #ec4899); }
+  button:active { transform: scale(0.96); }
+  .btn-dl { background: linear-gradient(135deg, #4f46e5, #ec4899); }
   .btn-dl:disabled { opacity: 0.65; }
   .btn-op { background: linear-gradient(135deg, #10b981, #059669); display: none; }
 </style>
@@ -59,31 +60,40 @@
 <body>
 
 <div class="header">
-  <h1>📚 Quick 12th — Notes & PDFs</h1>
-  <p>सभी 20 अध्यायों के संपूर्ण नोट्स (2026 Edition)</p>
+  <h1>📐 Class 12th Maths — Notes</h1>
+  <p>NCERT सभी 13 अध्यायों के संपूर्ण नोट्स व हल (UP / CBSE Board)</p>
 </div>
 
-<input type="text" class="search-box" id="search" placeholder="🔍 अध्याय खोजें (जैसे: Chapter 1, अवकाश)..." onkeyup="filterCh()">
+<input type="text" class="search-box" id="search" placeholder="🔍 अध्याय खोजें (जैसे: अवकलन, समाकलन, आव्यूह)..." onkeyup="filterCh()">
 
 <div id="list"></div>
 
 <script>
-// 👇 यहाँ अपने सभी 20 Chapters के नाम और उनकी अलग-अलग PDF फ़ाइल के नाम/लिंक डालें:
+// 👇 Class 12th Maths के सभी 13 Chapters (बस अपनी PDF फ़ाइल का नाम या लिंक बदलें):
 const chapters = [
-  { ch: "CH 01", name: "अध्याय 1: अवकाश साँचा 2026", file: "vathayalya-avakasha-saca-2026_6a071208c3f3e.pdf" },
-  { ch: "CH 02", name: "अध्याय 2: विद्युत आवेश तथा क्षेत्र", file: "chapter2.pdf" },
-  { ch: "CH 03", name: "अध्याय 3: स्थिरवैद्युत विभव तथा धारिता", file: "chapter3.pdf" },
-  { ch: "CH 04", name: "अध्याय 4: विद्युत धारा", file: "chapter4.pdf" },
-  { ch: "CH 05", name: "अध्याय 5: गतिमान आवेश और चुंबकत्व", file: "chapter5.pdf" }
-  // ऐसे ही कॉमा (,) लगाकर 20 Chapters तक जोड़ते जाएं!
+  { ch: "CH 01", name: "संबंध एवं फलन (Relations and Functions)", file: "maths_ch1.pdf" },
+  { ch: "CH 02", name: "प्रतिलोम त्रिकोणमितीय फलन (Inverse Trigonometric Functions)", file: "maths_ch2.pdf" },
+  { ch: "CH 03", name: "आव्यूह (Matrices)", file: "maths_ch3.pdf" },
+  { ch: "CH 04", name: "सारणिक (Determinants)", file: "maths_ch4.pdf" },
+  { ch: "CH 05", name: "सांतत्य तथा अवकलनीयता (Continuity and Differentiability)", file: "maths_ch5.pdf" },
+  { ch: "CH 06", name: "अवकलज के अनुप्रयोग (Application of Derivatives)", file: "maths_ch6.pdf" },
+  { ch: "CH 07", name: "समाकलन (Integrals)", file: "maths_ch7.pdf" },
+  { ch: "CH 08", name: "समाकलनों के अनुप्रयोग (Application of Integrals)", file: "maths_ch8.pdf" },
+  { ch: "CH 09", name: "अवकल समीकरण (Differential Equations)", file: "maths_ch9.pdf" },
+  { ch: "CH 10", name: "सदिश बीजगणित (Vector Algebra)", file: "maths_ch10.pdf" },
+  { ch: "CH 11", name: "त्रि-विमीय ज्यामिति (Three Dimensional Geometry)", file: "maths_ch11.pdf" },
+  { ch: "CH 12", name: "रैखिक प्रोग्रामन (Linear Programming)", file: "maths_ch12.pdf" },
+  { ch: "CH 13", name: "प्रायिकता (Probability)", file: "maths_ch13.pdf" }
 ];
 
 const listBox = document.getElementById("list");
 
 function render(items) {
   listBox.innerHTML = "";
-  items.forEach((item, idx) => {
+  items.forEach((item) => {
     const i = chapters.indexOf(item);
+    const isSaved = localStorage.getItem("maths_saved_" + i) === "true";
+
     listBox.innerHTML += `
       <div class="card">
         <div class="card-top">
@@ -95,8 +105,8 @@ function render(items) {
           <div class="p-bar"><div class="p-fill" id="pf${i}"></div></div>
         </div>
         <div class="btn-row">
-          <button class="btn-dl" id="dl${i}" onclick="startDL(${i})">⬇️ Download PDF</button>
-          <button class="btn-op" id="op${i}" onclick="openPDF()">📖 Open PDF</button>
+          <button class="btn-dl" id="dl${i}" onclick="startDL(${i})">${isSaved ? "🔄 Re-Download" : "⬇️ Download PDF"}</button>
+          <button class="btn-op" id="op${i}" style="display:${isSaved ? 'flex' : 'none'}" onclick="openPDF(${i})">📖 Open PDF</button>
         </div>
       </div>`;
   });
@@ -125,7 +135,7 @@ async function startDL(i) {
     window.AppInventor.setWebViewString(fileName + "|" + fullUrl);
   }
 
-  // 2. ऐप स्क्रीन पर लाइव % प्रोग्रेस बार दिखाना
+  // 2. लाइव % प्रोग्रेस बार दिखाना
   dlBtn.disabled = true;
   dlBtn.innerText = "⏳ Saving...";
   pw.style.display = "block";
@@ -148,6 +158,9 @@ async function startDL(i) {
     }
   } catch (e) {}
 
+  // 3. डिवाइस की मेमोरी (localStorage) में हमेशा के लिए सेव करना
+  localStorage.setItem("maths_saved_" + i, "true");
+
   pt.innerText = "100% Saved ✅";
   pf.style.width = "100%";
   dlBtn.innerText = "🔄 Re-Download";
@@ -155,9 +168,11 @@ async function startDL(i) {
   opBtn.style.display = "flex";
 }
 
-function openPDF() {
+function openPDF(i) {
+  // Kodular को फ़ाइल के नाम के साथ OPEN सिग्नल भेजना ताकि बिना दोबारा डाउनलोड किए खुले
+  const fileName = chapters[i].file.split("/").pop();
   if (window.AppInventor) {
-    window.AppInventor.setWebViewString("OPEN");
+    window.AppInventor.setWebViewString("OPEN|" + fileName);
   }
 }
 
