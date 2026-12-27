@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Donkey Chat</title>
+    <script src="https://cdn.pubnub.com/sdk/javascript/pubnub.7.2.2.min.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #18181B;
+            --surface: #F5F2EB;
+            --card: #FFFFFF;
+            --accent: #4F46E5;
+            --lime: #BEF264;
+            --amber: #FDE047;
+            --cyan: #67E8F9;
+            --rose: #F43F5E;
+            --emerald: #10B981;
+            --muted: #71717A;
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background: #18181B;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--ink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .font-brand { font-family: 'Fredoka', sans-serif; letter-spacing: 0.3px; }
+        .selectable { user-select: text; -webkit-user-select: text; }
+
+        /* Crisp Tactile Surfaces */
+        .pop-card {
+            border: 2.5px solid var(--ink);
+            box-shadow: 0 4px 0 var(--ink);
+        }
+        .pop-btn {
+            border: 2px solid var(--ink);
+            box-shadow: 0 3px 0 var(--ink);
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            cursor: pointer;
+        }
+        .pop-btn:active {
+            transform: translateY(2.5px);
+            box-shadow: 0 0.5px 0 var(--ink);
+        }
+
+        /* App Shell */
+        #app-root {
+            width: 100%;
+            max-width: 440px;
+            height: 100dvh;
+            background-color: var(--surface);
+            background-image: radial-gradient(#D6CFC2 1.25px, transparent 1.25px);
+            background-size: 20px 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (min-width: 520px) {
+            #app-root {
+                border-left: 3px solid var(--ink);
+                border-right: 3px solid var(--ink);
+            }
+        }
+
+        /* Header */
+        header {
+            padding: 10px 12px 6px;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+        .header-bar {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .profile-trigger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            cursor: pointer;
+            flex: 1;
+        }
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: var(--amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+        .brand-meta { min-width: 0; }
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .brand-title {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .online-pill {
+            background: var(--ink);
+            color: var(--lime);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .online-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--lime);
+        }
+        .sub-meta {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sub-meta .my-name { color: var(--ink); font-weight: 800; }
+        .sub-meta .status-txt { color: var(--accent); }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            padding: 0;
+        }
+        .btn-admin { background: var(--rose); color: #FFF; }
+        .btn-poll { background: var(--amber); color: var(--ink); }
+        .btn-name { background: #F4F4F5; color: var(--ink); }
+
+        /* Pinned Bar */
+        #pin-bar {
+            display: none;
+            margin: 0 12px 6px;
+            background: var(--amber);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .pin-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            flex: 1;
+        }
+        .pin-left span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .pin-close {
+            background: transparent;
+            border: none;
+            padding: 2px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--ink);
+            display: flex;
+        }
+
+        /* Chat Stream */
+        #chat-stream {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            scroll-behavior: smooth;
+        }
+        #chat-stream::-webkit-scrollbar { display: none; }
+
+        .system-pill {
+            align-self: center;
+            background: var(--card);
+            border: 2px solid var(--ink);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #52525B;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Message Rows & Bubbles */
+        .msg-row {
+            display: flex;
+            flex-direction: column;
+            max-width: 85%;
+            animation: msgIn 0.16s ease-out forwards;
+        }
+        .msg-row.me { align-self: flex-end; align-items: flex-end; }
+        .msg-row.other { align-self: flex-start; align-items: flex-start; }
+        .msg-row.card-wide { max-width: 92%; width: 92%; }
+
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bubble {
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.45;
+            word-break: break-word;
+            min-width: 88px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            cursor: pointer;
+        }
+        .bubble-me {
+            background: var(--lime);
+            border-radius: 18px 18px 4px 18px;
+        }
+        .bubble-other {
+            background: var(--card);
+            border-radius: 18px 18px 18px 4px;
+        }
+        .bubble-admin {
+            background: var(--amber);
+            border-radius: 18px 18px 18px 4px;
+        }
+        .bubble-me.bubble-admin {
+            border-radius: 18px 18px 4px 18px;
+        }
+
+        .sender-tag {
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--accent);
+        }
+        .sender-tag.is-adm { color: #B91C1C; }
+
+        .reply-box {
+            font-size: 11px;
+            background: rgba(24, 24, 27, 0.08);
+            border-left: 3px solid var(--ink);
+            padding: 4px 7px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+        .reply-box .r-who { font-weight: 800; font-size: 10px; }
+        .reply-box .r-txt {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            opacity: 0.85;
+        }
+
+        .msg-img-wrap {
+            position: relative;
+            margin: 4px 0;
+        }
+        .msg-img {
+            width: 220px;
+            max-width: 100%;
+            border-radius: 12px;
+            border: 2px solid var(--ink);
+            display: block;
+            background: #FFF;
+        }
+        .img-dl {
+            position: absolute;
+            right: 6px;
+            bottom: 6px;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(24, 24, 27, 0.85);
+            color: var(--amber);
+            border: 1.5px solid #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .msg-meta {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            opacity: 0.65;
+            margin-top: 3px;
+        }
+
+        /* Poll & Quiz Cards */
+        .pq-card {
+            background: var(--card);
+            border: 2.5px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            border-radius: 18px;
+            padding: 12px;
+            width: 100%;
+        }
+        .pq-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .pq-badge {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1.5px solid var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .pq-badge.poll { background: var(--cyan); color: var(--ink); }
+        .pq-badge.quiz { background: var(--accent); color: #FFF; }
+        .pq-author {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+        .pq-question {
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 10px;
+            color: var(--ink);
+        }
+        .pq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .pq-opt {
+            position: relative;
+            width: 100%;
+            text-align: left;
+            background: #F4F4F5;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 9px 11px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: transform 0.08s ease;
+        }
+        .pq-opt:active { transform: scale(0.99); }
+        .pq-opt.locked { cursor: default; }
+        .pq-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            background: #E0E7FF;
+            z-index: 0;
+            transition: width 0.25s ease;
+        }
+        .pq-opt.selected .pq-bar { background: #C7D2FE; }
+        .pq-opt.correct { border-color: #059669; background: #ECFDF5; }
+        .pq-opt.correct .pq-bar { background: #A7F3D0; }
+        .pq-opt.wrong { border-color: #E11D48; background: #FFF1F2; }
+        .pq-opt.wrong .pq-bar { background: #FECDD3; }
+
+        .pq-opt-label {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+            flex: 1;
+        }
+        .pq-opt-stat {
+            position: relative;
+            z-index: 1;
+            font-size: 11px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .pq-explain {
+            margin-top: 8px;
+            background: #FEF9C3;
+            border: 1.5px solid var(--ink);
+            border-radius: 10px;
+            padding: 7px 9px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        .pq-foot {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        /* Previews & Input Bar */
+        #photo-preview-bar, #status-bar {
+            display: none;
+            margin: 0 12px 6px;
+            background: var(--card);
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            padding: 7px 10px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .preview-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+        #photo-preview-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            object-fit: cover;
+            border: 2px solid var(--ink);
+        }
+        .status-strip {
+            border-left: 3.5px solid var(--accent);
+            padding-left: 8px;
+            min-width: 0;
+            flex: 1;
+        }
+        .status-title {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .status-text {
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mini-x {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: #F4F4F5;
+            border: 1.5px solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        footer {
+            padding: 4px 12px 10px;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+        .input-dock {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dock-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            border: 2px solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 17px;
+            padding: 0;
+        }
+        .dock-photo { background: #F4F4F5; color: var(--ink); }
+        .dock-send {
+            width: 40px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--lime);
+            color: var(--ink);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 0;
+        }
+        #chat-input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            padding: 0 4px;
+        }
+        #chat-input::placeholder { color: #A1A1AA; }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 24, 27, 0.72);
+            z-index: 40;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            background: var(--card);
+            width: 100%;
+            max-width: 340px;
+            border-radius: 24px;
+            padding: 18px;
+            max-height: 88dvh;
+            overflow-y: auto;
+        }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--ink);
+        }
+        .modal-title {
+            margin: 0;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #52525B;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .text-field {
+            width: 100%;
+            background: #F4F4F5;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            outline: none;
+        }
+        .text-field:focus { background: #FFF; border-color: var(--accent); }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--lime);
+            color: var(--ink);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 16px;
+            padding: 11px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+        .btn-secondary {
+            background: #E4E4E7;
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 13px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 2px solid var(--ink);
+            cursor: pointer;
+        }
+        .btn-danger {
+            background: var(--rose);
+            color: #FFF;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 9px 12px;
+            border-radius: 12px;
+        }
+
+        /* Login Screen */
+        #entry-modal {
+            background: var(--accent);
+            z-index: 50;
+        }
+        .login-logo {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 12px;
+            border-radius: 18px;
+            background: var(--amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: var(--ink);
+        }
+
+        /* Hold Menu */
+        .hold-list {
+            background: var(--card);
+            width: 100%;
+            max-width: 280px;
+            border-radius: 22px;
+            overflow: hidden;
+        }
+        .hold-preview {
+            padding: 10px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            background: #F4F4F5;
+            border-bottom: 2px solid var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .hold-item {
+            width: 100%;
+            background: var(--card);
+            border: none;
+            border-bottom: 1.5px solid #E4E4E7;
+            padding: 12px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .hold-item:last-child { border-bottom: none; }
+        .hold-item.danger { color: var(--rose); }
+
+        /* Poll/Quiz Creator Tabs */
+        .seg-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .seg-btn {
+            padding: 8px;
+            border-radius: 12px;
+            border: 2px solid var(--ink);
+            background: #F4F4F5;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .seg-btn.active {
+            background: var(--amber);
+            box-shadow: 0 2.5px 0 var(--ink);
+        }
+        .opt-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 7px;
+        }
+        .correct-radio {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            background: #F4F4F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: transparent;
+        }
+        .correct-radio.picked {
+            background: var(--emerald);
+            color: #FFF;
+        }
+
+        /* Admin User List */
+        .admin-box {
+            background: #F4F4F5;
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .user-row {
+            background: #FFF;
+            border: 2px solid var(--ink);
+            border-radius: 11px;
+            padding: 7px 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .u-actions { display: flex; gap: 5px; flex-shrink: 0; }
+        .u-pill-btn {
+            padding: 4px 8px;
+            border-radius: 8px;
+            border: 1.5px solid var(--ink);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Kicked Overlay */
+        #kick-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--rose);
+            color: #FFF;
+            z-index: 60;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+        #kick-screen.open { display: flex; }
+
+        /* Toast */
+        #toast-pill {
+            position: fixed;
+            top: 64px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: var(--amber);
+            border: 2px solid #FFF;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            z-index: 70;
+            display: none;
+            white-space: nowrap;
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- KICKED SCREEN -->
+    <div id="kick-screen">
+        <div class="pop-card" style="width:72px;height:72px;border-radius:20px;background:#FFF;color:var(--rose);display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:14px;">
+            <i class="ph-fill ph-hand-palm"></i>
+        </div>
+        <h1 class="font-brand" style="margin:0 0 6px;font-size:26px;">Removed from Room</h1>
+        <p style="margin:0 0 18px;font-size:13px;font-weight:700;opacity:0.92;">Admin ne aapko is chat room se hata diya hai.</p>
+        <button onclick="location.reload()" class="pop-btn" style="background:var(--amber);color:var(--ink);font-weight:800;padding:10px 22px;border-radius:14px;font-size:14px;">
+            Rejoin Room
+        </button>
+    </div>
+
+    <!-- ONE-TIME NAME LOGIN -->
+    <div id="entry-modal" class="modal-backdrop open">
+        <div class="modal-card pop-card" style="text-align:center;">
+            <div class="login-logo pop-btn">
+                <i class="ph-fill ph-chat-teardrop-dots"></i>
+            </div>
+            <h1 class="font-brand" style="margin:0;font-size:24px;">Donkey Chat</h1>
+            <p style="margin:4px 0 16px;font-size:12px;font-weight:700;color:var(--muted);">Apna naam daalein aur shuru karein</p>
+            <input type="text" id="entry-name" class="text-field selectable" style="text-align:center;margin-bottom:14px;" placeholder="Apna naam likhein..." maxlength="24" autocomplete="off" onkeypress="if(event.key==='Enter') completeLogin()">
+            <button onclick="completeLogin()" class="btn-primary pop-btn">
+                <span>ENTER CHAT</span>
+                <i class="ph-bold ph-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN MOBILE SHELL -->
+    <div id="app-root">
+        <!-- HEADER -->
+        <header>
+            <div class="header-bar pop-card">
+                <div class="profile-trigger" onclick="openNameModal()">
+                    <div class="brand-icon pop-btn">
+                        <i class="ph-fill ph-chat-teardrop-dots"></i>
+                    </div>
+                    <div class="brand-meta">
+                        <div class="brand-row">
+                            <h1 class="brand-title font-brand">Donkey Chat</h1>
+                            <span id="online-count" class="online-pill">
+                                <span class="online-dot"></span> 1
+                            </span>
+                        </div>
+                        <div class="sub-meta">
+                            <span id="my-badge" class="my-name">User</span>
+                            <span>•</span>
+                            <span id="typing-pill" class="status-txt">Online</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button id="admin-btn" onclick="openAdminModal()" class="icon-btn pop-btn btn-admin hidden" title="Admin Panel">
+                        <i class="ph-fill ph-shield-check"></i>
+                    </button>
+                    <button onclick="openPQModal()" class="icon-btn pop-btn btn-poll" title="Create Poll or Quiz">
+                        <i class="ph-bold ph-chart-bar"></i>
+                    </button>
+                    <button onclick="openNameModal()" class="icon-btn pop-btn btn-name" title="Change Name">
+                        <i class="ph-bold ph-pencil-simple"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- PINNED BAR -->
+        <div id="pin-bar">
+            <div class="pin-left">
+                <i class="ph-fill ph-push-pin" style="color:var(--rose);flex-shrink:0;"></i>
+                <span id="pin-content">Pinned</span>
+            </div>
+            <button class="pin-close" onclick="document.getElementById('pin-bar').style.display='none'">
+                <i class="ph-bold ph-x"></i>
+            </button>
+        </div>
+
+        <!-- LIVE CHAT STREAM -->
+        <main id="chat-stream">
+            <div class="system-pill">
+                <i class="ph-fill ph-clock-countdown" style="color:var(--accent);"></i>
+                <span>Messages 48 ghante baad auto-delete ho jaate hain</span>
+            </div>
+        </main>
+
+        <!-- PHOTO PREVIEW -->
+        <div id="photo-preview-bar">
+            <div class="preview-left">
+                <img id="photo-preview-img" src="" alt="Preview">
+                <div>
+                    <div style="font-size:12px;font-weight:800;color:var(--accent);">Photo Ready</div>
+                    <div style="font-size:11px;font-weight:600;color:var(--muted);">Caption likhein ya seedhe bhejein</div>
+                </div>
+            </div>
+            <button class="mini-x" onclick="clearPendingPhoto()"><i class="ph-bold ph-x"></i></button>
+        </div>
+
+        <!-- REPLY / EDIT BAR -->
+        <div id="status-bar">
+            <div class="status-strip">
+                <div id="status-title" class="status-title">Replying</div>
+                <div id="status-text" class="status-text">...</div>
+            </div>
+            <button class="mini-x" onclick="clearStatusBar()"><i class="ph-bold ph-x"></i></button>
+        </div>
+
+        <!-- INPUT BAR -->
+        <footer>
+            <div class="input-dock pop-card">
+                <input type="file" id="photo-file-input" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)">
+                <button onclick="document.getElementById('photo-file-input').click()" class="dock-btn dock-photo" title="Send Photo">
+                    <i class="ph-bold ph-image"></i>
+                </button>
+                <input type="text" id="chat-input" class="selectable" placeholder="Message likhein..." autocomplete="off" oninput="notifyTyping()" onkeypress="if(event.key==='Enter') handleSend()">
+                <button onclick="handleSend()" class="dock-send pop-btn" title="Send">
+                    <i class="ph-fill ph-paper-plane-right"></i>
+                </button>
+            </div>
+        </footer>
+
+        <!-- POLL / QUIZ CREATOR MODAL -->
+        <div id="pq-modal" class="modal-backdrop" onclick="if(event.target===this) closePQModal()">
+            <div class="modal-card pop-card">
+                <div class="modal-head">
+                    <h3 class="modal-title font-brand">
+                        <i class="ph-fill ph-chart-bar" style="color:var(--accent);"></i>
+                        <span>New Poll / Quiz</span>
+                    </h3>
+                    <button class="mini-x" onclick="closePQModal()"><i class="ph-bold ph-x"></i></button>
+                </div>
+
+                <div class="seg-tabs">
+                    <button id="tab-poll" class="seg-btn active" onclick="setPQMode('poll')">
+                        <i class="ph-bold ph-list-checks"></i> Poll
+                    </button>
+                    <button id="tab-quiz" class="seg-btn" onclick="setPQMode('quiz')">
+                        <i class="ph-bold ph-exam"></i> Quiz (MCQ)
+                    </button>
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <label class="field-label">Question</label>
+                    <input type="text" id="pq-q" class="text-field selectable" placeholder="Apna sawaal likhein..." maxlength="160">
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <label class="field-label" id="pq-opt-hint">Options (2 se 4 tak)</label>
+                    <div class="opt-row">
+                        <button type="button" id="cr-0" class="correct-radio hidden" onclick="pickCorrect(0)"><i class="ph-bold ph-check"></i></button>
+                        <input type="text" id="pq-o0" class="text-field selectable" placeholder="Option 1" maxlength="70">
+                    </div>
+                    <div class="opt-row">
+                        <button type="button" id="cr-1" class="correct-radio hidden" onclick="pickCorrect(1)"><i class="ph-bold ph-check"></i></button>
+                        <input type="text" id="pq-o1" class="text-field selectable" placeholder="Option 2" maxlength="70">
+                    </div>
+                    <div class="opt-row">
+                        <button type="button" id="cr-2" class="correct-radio hidden" onclick="pickCorrect(2)"><i class="ph-bold ph-check"></i></button>
+                        <input type="text" id="pq-o2" class="text-field selectable" placeholder="Option 3 (Optional)" maxlength="70">
+                    </div>
+                    <div class="opt-row">
+                        <button type="button" id="cr-3" class="correct-radio hidden" onclick="pickCorrect(3)"><i class="ph-bold ph-check"></i></button>
+                        <input type="text" id="pq-o3" class="text-field selectable" placeholder="Option 4 (Optional)" maxlength="70">
+                    </div>
+                </div>
+
+                <div id="pq-explain-wrap" class="hidden" style="margin-bottom:12px;">
+                    <label class="field-label">Short Explanation (Optional)</label>
+                    <input type="text" id="pq-exp" class="text-field selectable" placeholder="Sahi jawab ka reason..." maxlength="140">
+                </div>
+
+                <button onclick="publishPQ()" class="btn-primary pop-btn">
+                    <i class="ph-bold ph-paper-plane-tilt"></i>
+                    <span id="pq-submit-txt">PUBLISH POLL</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- HOLD MESSAGE MENU -->
+        <div id="hold-modal" class="modal-backdrop" onclick="if(event.target===this) closeHoldModal()">
+            <div class="hold-list pop-card">
+                <div id="hold-snippet" class="hold-preview">Message</div>
+                <button class="hold-item" onclick="runHoldCmd('reply')">
+                    <span>Reply</span><i class="ph-bold ph-arrow-bend-up-left"></i>
+                </button>
+                <button class="hold-item" onclick="runHoldCmd('copy')">
+                    <span>Copy Text</span><i class="ph-bold ph-copy"></i>
+                </button>
+                <button id="btn-hold-edit" class="hold-item" onclick="runHoldCmd('edit')">
+                    <span>Edit Message</span><i class="ph-bold ph-pencil-simple"></i>
+                </button>
+                <button class="hold-item" onclick="runHoldCmd('pin')">
+                    <span>Pin to Top</span><i class="ph-bold ph-push-pin"></i>
+                </button>
+                <button id="btn-hold-del" class="hold-item danger" onclick="runHoldCmd('delete')">
+                    <span>Delete for Everyone</span><i class="ph-bold ph-trash"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- CHANGE NAME MODAL -->
+        <div id="name-modal" class="modal-backdrop" onclick="if(event.target===this) closeNameModal()">
+            <div class="modal-card pop-card" style="text-align:center;">
+                <h3 class="font-brand" style="margin:0 0 4px;font-size:19px;">Change Name</h3>
+                <p style="margin:0 0 12px;font-size:12px;font-weight:700;color:var(--muted);">Apna naya naam yahan update karein</p>
+                <input type="text" id="new-name-input" class="text-field selectable" style="text-align:center;margin-bottom:14px;" placeholder="Naya naam..." maxlength="24" autocomplete="off" onkeypress="if(event.key==='Enter') saveNewName()">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <button onclick="closeNameModal()" class="btn-secondary">Cancel</button>
+                    <button onclick="saveNewName()" class="pop-btn" style="background:var(--lime);color:var(--ink);font-weight:800;border-radius:12px;font-size:13px;">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL (SankalP ONLY) -->
+        <div id="admin-modal" class="modal-backdrop" onclick="if(event.target===this) closeAdminModal()">
+            <div class="modal-card pop-card">
+                <div class="modal-head">
+                    <h3 class="modal-title font-brand">
+                        <i class="ph-fill ph-shield-check" style="color:var(--rose);"></i>
+                        <span>Admin Control</span>
+                    </h3>
+                    <button class="mini-x" onclick="closeAdminModal()"><i class="ph-bold ph-x"></i></button>
+                </div>
+
+                <div class="admin-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px;">
+                            <i class="ph-fill ph-users" style="color:var(--accent);"></i> Active Users
+                        </span>
+                        <button onclick="requestPresencePing()" style="background:var(--accent);color:#FFF;border:none;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer;">
+                            Refresh
+                        </button>
+                    </div>
+                    <div id="admin-user-list" style="max-height:180px;overflow-y:auto;"></div>
+                </div>
+
+                <button onclick="adminClearRoom()" class="btn-danger pop-btn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;">
+                    <i class="ph-bold ph-trash"></i>
+                    <span>Clear Entire Room (Everyone)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TOAST -->
+        <div id="toast-pill">Ready</div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. CORE CONFIG & 48-HOUR TTL STORE
+        // =========================================================================
+        const TTL_48H = 48 * 60 * 60 * 1000;
+        const STORE_KEY_NAME = 'donkey_chat_name_v3';
+        const STORE_KEY_ADMIN = 'donkey_chat_admin_v3';
+        const STORE_KEY_UUID = 'donkey_chat_uuid_v3';
+        const STORE_KEY_DATA = 'donkey_chat_data_48h_v3';
+        const CHANNEL = 'donkey-chat-clean-v3';
+
+        function getOrCreateUUID() {
+            try {
+                let id = localStorage.getItem(STORE_KEY_UUID);
+                if (!id) {
+                    id = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+                    localStorage.setItem(STORE_KEY_UUID, id);
+                }
+                return id;
+            } catch (e) {
+                return 'u_' + Math.floor(100000 + Math.random() * 900000);
+            }
+        }
+
+        const myUUID = getOrCreateUUID();
+        const pubnub = new PubNub({
+            publishKey: "pub-c-7620e370-d34b-4bd7-894b-1a8d5fc07c17",
+            subscribeKey: "sub-c-c5b2542a-5fc3-4fd4-95b2-0700612e55cd",
+            userId: myUUID
+        });
+        pubnub.subscribe({ channels: [CHANNEL] });
+
+        let myName = '';
+        let isAdmin = false;
+        let isMuted = false;
+
+        let replyTarget = null;
+        let editTargetId = null;
+        let holdTarget = null;
+        let pendingPhotoDataUrl = null;
+
+        // State maps
+        let itemsList = []; // Ordered list of messages/polls/quizzes within 48h
+        const itemMap = {}; // id -> item object
+        const liveUsers = {};
+
+        // Lightweight Web Audio pop (Zero external libraries)
+        let audioCtx = null;
+        function playPop() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!audioCtx) audioCtx = new AC();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.05);
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.06);
+            } catch (e) {}
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatTime(ts) {
+            return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // =========================================================================
+        // 2. 48-HOUR PERSISTENCE & AUTO-CLEANUP
+        // =========================================================================
+        function saveStore() {
+            pruneExpired(false);
+            try {
+                localStorage.setItem(STORE_KEY_DATA, JSON.stringify(itemsList));
+            } catch (e) {
+                // If storage quota exceeded due to photos, trim oldest items
+                while (itemsList.length > 20) {
+                    const dropped = itemsList.shift();
+                    if (dropped) delete itemMap[dropped.id];
+                    try {
+                        localStorage.setItem(STORE_KEY_DATA, JSON.stringify(itemsList));
+                        break;
+                    } catch (err) {}
+                }
+            }
+        }
+
+        function loadStore() {
+            try {
+                const raw = localStorage.getItem(STORE_KEY_DATA);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return;
+                const cutoff = Date.now() - TTL_48H;
+                itemsList = parsed.filter(it => it && it.id && (it.ts || 0) >= cutoff);
+                itemsList.forEach(it => {
+                    itemMap[it.id] = it;
+                    renderItem(it, false);
+                });
+                scrollToBottom();
+                saveStore();
+            } catch (e) {}
+        }
+
+        function pruneExpired(updateDOM = true) {
+            const cutoff = Date.now() - TTL_48H;
+            let removedAny = false;
+            itemsList = itemsList.filter(it => {
+                if ((it.ts || 0) < cutoff) {
+                    delete itemMap[it.id];
+                    if (updateDOM) {
+                        const row = document.getElementById('row-' + it.id);
+                        if (row) row.remove();
+                    }
+                    removedAny = true;
+                    return false;
+                }
+                return true;
+            });
+            if (removedAny) {
+                try { localStorage.setItem(STORE_KEY_DATA, JSON.stringify(itemsList)); } catch (e) {}
+            }
+        }
+
+        // Also fetch PubNub history (if enabled on key) for last 48h
+        function syncRecentHistory() {
+            try {
+                const startTimetoken = String((Date.now() - TTL_48H) * 10000);
+                pubnub.fetchMessages(
+                    { channels: [CHANNEL], count: 100, start: startTimetoken },
+                    (status, response) => {
+                        if (status.error || !response || !response.channels || !response.channels[CHANNEL]) return;
+                        const msgs = response.channels[CHANNEL];
+                        msgs.forEach(entry => {
+                            const m = entry.message;
+                            if (!m) return;
+                            const ts = m.ts || Math.floor(Number(entry.timetoken) / 10000);
+                            if (Date.now() - ts > TTL_48H) return;
+                            processIncomingEvent({ ...m, ts }, true);
+                        });
+                        scrollToBottom();
+                    }
+                );
+            } catch (e) {}
+        }
+
+        // =========================================================================
+        // 3. IDENTITY & ADMIN (EXACT "SankalP")
+        // =========================================================================
+        function applyIdentity(rawInput, isFirstSave = true) {
+            const name = (rawInput || '').trim();
+            if (!name) return false;
+
+            myName = name;
+            if (name === 'SankalP') {
+                isAdmin = true;
+                isMuted = false;
+                try { localStorage.setItem(STORE_KEY_ADMIN, '1'); } catch (e) {}
+            }
+
+            try { localStorage.setItem(STORE_KEY_NAME, myName); } catch (e) {}
+            updateHeaderUI();
+            broadcastHeartbeat();
+            if (isFirstSave) toast(isAdmin ? 'Admin Mode Active' : `Saved: ${myName}`);
+            return true;
+        }
+
+        function updateHeaderUI() {
+            document.getElementById('my-badge').innerText = myName + (isMuted ? ' (Muted)' : '');
+            const admBtn = document.getElementById('admin-btn');
+            if (isAdmin) admBtn.classList.remove('hidden');
+            else admBtn.classList.add('hidden');
+        }
+
+        function completeLogin() {
+            const inp = document.getElementById('entry-name');
+            const val = inp.value.trim();
+            if (!val) {
+                toast('Pehle apna naam likhein');
+                inp.focus();
+                return;
+            }
+            applyIdentity(val, true);
+            document.getElementById('entry-modal').classList.remove('open');
+            playPop();
+        }
+
+        function openNameModal() {
+            const inp = document.getElementById('new-name-input');
+            inp.value = myName;
+            document.getElementById('name-modal').classList.add('open');
+            setTimeout(() => inp.focus(), 60);
+        }
+        function closeNameModal() {
+            document.getElementById('name-modal').classList.remove('open');
+        }
+        function saveNewName() {
+            const val = document.getElementById('new-name-input').value.trim();
+            if (!val) {
+                toast('Naam khali nahi ho sakta');
+                return;
+            }
+            applyIdentity(val, true);
+            closeNameModal();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedName = localStorage.getItem(STORE_KEY_NAME);
+                const savedAdmin = localStorage.getItem(STORE_KEY_ADMIN) === '1';
+                if (savedAdmin) isAdmin = true;
+                if (savedName) {
+                    applyIdentity(savedName, false);
+                    document.getElementById('entry-modal').classList.remove('open');
+                }
+            } catch (e) {}
+
+            loadStore();
+            syncRecentHistory();
+            setTimeout(requestPresencePing, 500);
+            setInterval(broadcastHeartbeat, 12000);
+            setInterval(() => pruneExpired(true), 60000);
+        });
+
+        // =========================================================================
+        // 4. REAL-TIME PRESENCE & PUBNUB LISTENER
+        // =========================================================================
+        function broadcastHeartbeat() {
+            if (!myName) return;
+            pubnub.publish({
+                channel: CHANNEL,
+                message: { type: 'heartbeat', uuid: myUUID, name: myName, muted: isMuted }
+            });
+        }
+
+        function requestPresencePing() {
+            pubnub.publish({ channel: CHANNEL, message: { type: 'ping_all' } });
+        }
+
+        function updateLiveUser(u) {
+            if (!u || !u.uuid) return;
+            liveUsers[u.uuid] = {
+                uuid: u.uuid,
+                name: u.name || 'User',
+                muted: !!u.muted,
+                lastSeen: Date.now()
+            };
+            // Prune stale users (>45s silent)
+            const now = Date.now();
+            Object.keys(liveUsers).forEach(k => {
+                if (k !== myUUID && now - liveUsers[k].lastSeen > 45000) delete liveUsers[k];
+            });
+            const count = Object.keys(liveUsers).length || 1;
+            document.getElementById('online-count').innerHTML = `<span class="online-dot"></span> ${count}`;
+            renderAdminUsers();
+        }
+
+        pubnub.addListener({
+            message: function(event) {
+                const m = event.message;
+                if (!m) return;
+                processIncomingEvent(m, false);
+            }
+        });
+
+        function processIncomingEvent(m, isHistory) {
+            if (m.type === 'heartbeat') {
+                if (!isHistory) updateLiveUser(m);
+                return;
+            }
+            if (m.type === 'ping_all') {
+                if (!isHistory) broadcastHeartbeat();
+                return;
+            }
+            if (m.type === 'typing') {
+                if (!isHistory && m.uuid !== myUUID) {
+                    const tp = document.getElementById('typing-pill');
+                    tp.innerText = `${m.sender} typing...`;
+                    clearTimeout(window._typT);
+                    window._typT = setTimeout(() => { tp.innerText = 'Online'; }, 1800);
+                }
+                return;
+            }
+            if (m.type === 'chat' || m.type === 'pq') {
+                if (!m.ts) m.ts = Date.now();
+                if (Date.now() - m.ts > TTL_48H) return;
+                if (itemMap[m.id]) return;
+
+                if (m.type === 'pq' && !m.votes) m.votes = {};
+                itemsList.push(m);
+                itemMap[m.id] = m;
+                renderItem(m, !isHistory);
+                saveStore();
+
+                if (!isHistory) {
+                    updateLiveUser({ uuid: m.uuid, name: m.sender, muted: false });
+                    if (m.uuid !== myUUID) playPop();
+                }
+                return;
+            }
+            if (m.type === 'pq_vote') {
+                const pq = itemMap[m.pqId];
+                if (!pq || pq.type !== 'pq') return;
+                if (!pq.votes) pq.votes = {};
+                // For quiz, lock first answer per user
+                if (pq.mode === 'quiz' && pq.votes[m.uuid] !== undefined) return;
+                pq.votes[m.uuid] = m.optIdx;
+                rerenderPQCard(pq);
+                saveStore();
+                return;
+            }
+            if (m.type === 'edit') {
+                const it = itemMap[m.id];
+                if (it) {
+                    it.text = m.newText;
+                    saveStore();
+                }
+                const node = document.getElementById('txt-' + m.id);
+                if (node) node.innerText = m.newText;
+                return;
+            }
+            if (m.type === 'delete') {
+                delete itemMap[m.id];
+                itemsList = itemsList.filter(x => x.id !== m.id);
+                saveStore();
+                const row = document.getElementById('row-' + m.id);
+                if (row) row.remove();
+                return;
+            }
+            if (m.type === 'pin') {
+                const pb = document.getElementById('pin-bar');
+                pb.style.display = 'flex';
+                document.getElementById('pin-content').innerText = `${m.sender}: ${m.text}`;
+                if (!isHistory) playPop();
+                return;
+            }
+            if (m.type === 'admin_cmd' && !isHistory) {
+                if (m.targetUuid === myUUID) {
+                    if (m.sub === 'mute') {
+                        isMuted = !!m.val;
+                        updateHeaderUI();
+                        broadcastHeartbeat();
+                        toast(isMuted ? 'Admin ne aapko mute kiya' : 'Aap unmute ho gaye');
+                    } else if (m.sub === 'kick') {
+                        document.getElementById('kick-screen').classList.add('open');
+                    }
+                }
+                return;
+            }
+            if (m.type === 'room_wipe' && !isHistory) {
+                itemsList = [];
+                Object.keys(itemMap).forEach(k => delete itemMap[k]);
+                try { localStorage.removeItem(STORE_KEY_DATA); } catch (e) {}
+                const stream = document.getElementById('chat-stream');
+                stream.innerHTML = `
+                    <div class="system-pill">
+                        <i class="ph-fill ph-clock-countdown" style="color:var(--accent);"></i>
+                        <span>Room cleared • 48h Auto-Clean Active</span>
+                    </div>`;
+                document.getElementById('pin-bar').style.display = 'none';
+                toast('Admin ne room clear kar diya');
+            }
+        }
+
+        // =========================================================================
+        // 5. CHAT SENDING, PHOTO COMPRESSION & RENDERING
+        // =========================================================================
+        function compressImage(srcDataUrl, maxSide = 280, quality = 0.62) {
+            return new Promise(resolve => {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxSide) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+                    else if (h >= w && h > maxSide) { w = Math.round(w * (maxSide / h)); h = maxSide; }
+                    c.width = w; c.height = h;
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    resolve(c.toDataURL('image/jpeg', quality));
+                };
+                img.onerror = () => resolve(null);
+                img.src = srcDataUrl;
+            });
+        }
+
+        function handlePhotoSelected(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (ev) => {
+                const compressed = await compressImage(ev.target.result);
+                if (compressed) {
+                    pendingPhotoDataUrl = compressed;
+                    document.getElementById('photo-preview-img').src = compressed;
+                    document.getElementById('photo-preview-bar').style.display = 'flex';
+                    document.getElementById('chat-input').focus();
+                }
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+
+        function clearPendingPhoto() {
+            pendingPhotoDataUrl = null;
+            document.getElementById('photo-preview-bar').style.display = 'none';
+        }
+
+        function handleSend() {
+            const inp = document.getElementById('chat-input');
+            const text = inp.value.trim();
+            if (!text && !pendingPhotoDataUrl) return;
+
+            if (isMuted && !isAdmin) {
+                toast('Aap muted hain');
+                return;
+            }
+
+            if (editTargetId) {
+                pubnub.publish({
+                    channel: CHANNEL,
+                    message: { type: 'edit', id: editTargetId, newText: text }
+                });
+                inp.value = '';
+                clearStatusBar();
+                return;
+            }
+
+            const now = Date.now();
+            const msgObj = {
+                type: 'chat',
+                id: 'm_' + now + '_' + Math.random().toString(36).slice(2, 6),
+                ts: now,
+                uuid: myUUID,
+                sender: myName,
+                admin: isAdmin,
+                text: text,
+                img: pendingPhotoDataUrl || null,
+                reply: replyTarget
+            };
+
+            pubnub.publish({ channel: CHANNEL, message: msgObj });
+            inp.value = '';
+            clearStatusBar();
+            clearPendingPhoto();
+        }
+
+        function scrollToBottom() {
+            const stream = document.getElementById('chat-stream');
+            stream.scrollTop = stream.scrollHeight;
+        }
+
+        function renderItem(m, autoScroll = true) {
+            if (document.getElementById('row-' + m.id)) return;
+            if (m.type === 'pq') {
+                renderPQItem(m, autoScroll);
+                return;
+            }
+
+            const stream = document.getElementById('chat-stream');
+            const isMe = m.uuid === myUUID;
+
+            const row = document.createElement('div');
+            row.id = 'row-' + m.id;
+            row.className = `msg-row ${isMe ? 'me' : 'other'}`;
+
+            const bubble = document.createElement('div');
+            let cls = isMe ? 'bubble bubble-me' : 'bubble bubble-other';
+            if (m.admin) cls += ' bubble-admin';
+            bubble.className = cls;
+
+            attachHoldGesture(bubble, m.id);
+
+            if (!isMe) {
+                const s = document.createElement('div');
+                s.className = `sender-tag ${m.admin ? 'is-adm' : ''}`;
+                s.innerHTML = m.admin
+                    ? `<i class="ph-fill ph-shield-check"></i><span>${escapeHTML(m.sender)}</span>`
+                    : `<span>${escapeHTML(m.sender)}</span>`;
+                bubble.appendChild(s);
+            }
+
+            if (m.reply) {
+                const q = document.createElement('div');
+                q.className = 'reply-box';
+                q.innerHTML = `<div class="r-who">${escapeHTML(m.reply.sender)}</div><div class="r-txt">${escapeHTML(m.reply.text)}</div>`;
+                bubble.appendChild(q);
+            }
+
+            if (m.img) {
+                const wrap = document.createElement('div');
+                wrap.className = 'msg-img-wrap';
+                const img = document.createElement('img');
+                img.src = m.img;
+                img.className = 'msg-img';
+                img.loading = 'lazy';
+                img.onload = () => { if (autoScroll) scrollToBottom(); };
+                wrap.appendChild(img);
+
+                const dl = document.createElement('button');
+                dl.className = 'img-dl';
+                dl.innerHTML = '<i class="ph-bold ph-download-simple"></i>';
+                dl.onclick = (e) => { e.stopPropagation(); downloadImg(m.img); };
+                wrap.appendChild(dl);
+                bubble.appendChild(wrap);
+            }
+
+            if (m.text) {
+                const t = document.createElement('div');
+                t.id = 'txt-' + m.id;
+                t.innerText = m.text;
+                bubble.appendChild(t);
+            }
+
+            const meta = document.createElement('div');
+            meta.className = 'msg-meta';
+            meta.innerHTML = `<span>${formatTime(m.ts)}</span>${isMe ? '<i class="ph-bold ph-checks"></i>' : ''}`;
+            bubble.appendChild(meta);
+
+            row.appendChild(bubble);
+            stream.appendChild(row);
+            if (autoScroll) scrollToBottom();
+        }
+
+        function downloadImg(url) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'donkey_chat_' + Date.now() + '.jpg';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            toast('Image Saved');
+        }
+
+        // =========================================================================
+        // 6. LIVE POLL & QUIZ ENGINE
+        // =========================================================================
+        let pqMode = 'poll';
+        let pqCorrectIdx = 0;
+
+        function openPQModal() {
+            if (isMuted && !isAdmin) { toast('Aap muted hain'); return; }
+            setPQMode('poll');
+            document.getElementById('pq-q').value = '';
+            for (let i = 0; i < 4; i++) document.getElementById('pq-o' + i).value = '';
+            document.getElementById('pq-exp').value = '';
+            pickCorrect(0);
+            document.getElementById('pq-modal').classList.add('open');
+            setTimeout(() => document.getElementById('pq-q').focus(), 60);
+        }
+
+        function closePQModal() {
+            document.getElementById('pq-modal').classList.remove('open');
+        }
+
+        function setPQMode(mode) {
+            pqMode = mode;
+            document.getElementById('tab-poll').classList.toggle('active', mode === 'poll');
+            document.getElementById('tab-quiz').classList.toggle('active', mode === 'quiz');
+            document.getElementById('pq-opt-hint').innerText = mode === 'quiz'
+                ? 'Options (Sahi jawab par tick karein)'
+                : 'Options (2 se 4 tak)';
+            document.getElementById('pq-explain-wrap').classList.toggle('hidden', mode !== 'quiz');
+            document.getElementById('pq-submit-txt').innerText = mode === 'quiz' ? 'PUBLISH QUIZ' : 'PUBLISH POLL';
+
+            for (let i = 0; i < 4; i++) {
+                document.getElementById('cr-' + i).classList.toggle('hidden', mode !== 'quiz');
+            }
+        }
+
+        function pickCorrect(idx) {
+            pqCorrectIdx = idx;
+            for (let i = 0; i < 4; i++) {
+                document.getElementById('cr-' + i).classList.toggle('picked', i === idx);
+            }
+        }
+
+        function publishPQ() {
+            const q = document.getElementById('pq-q').value.trim();
+            if (!q) { toast('Sawaal likhna zaroori hai'); return; }
+
+            const rawOpts = [];
+            let mappedCorrect = 0;
+            for (let i = 0; i < 4; i++) {
+                const val = document.getElementById('pq-o' + i).value.trim();
+                if (val) {
+                    if (i === pqCorrectIdx) mappedCorrect = rawOpts.length;
+                    rawOpts.push(val);
+                }
+            }
+            if (rawOpts.length < 2) {
+                toast('Kam se kam 2 options daalein');
+                return;
+            }
+
+            const now = Date.now();
+            const pqObj = {
+                type: 'pq',
+                mode: pqMode,
+                id: 'pq_' + now + '_' + Math.random().toString(36).slice(2, 6),
+                ts: now,
+                uuid: myUUID,
+                sender: myName,
+                question: q,
+                options: rawOpts,
+                correct: pqMode === 'quiz' ? mappedCorrect : -1,
+                explain: pqMode === 'quiz' ? document.getElementById('pq-exp').value.trim() : '',
+                votes: {}
+            };
+
+            pubnub.publish({ channel: CHANNEL, message: pqObj });
+            closePQModal();
+        }
+
+        function renderPQItem(pq, autoScroll = true) {
+            const stream = document.getElementById('chat-stream');
+            const isMe = pq.uuid === myUUID;
+            const row = document.createElement('div');
+            row.id = 'row-' + pq.id;
+            row.className = `msg-row card-wide ${isMe ? 'me' : 'other'}`;
+
+            const card = document.createElement('div');
+            card.id = 'pq-card-' + pq.id;
+            card.className = 'pq-card';
+            attachHoldGesture(card, pq.id);
+
+            row.appendChild(card);
+            stream.appendChild(row);
+            rerenderPQCard(pq);
+            if (autoScroll) scrollToBottom();
+        }
+
+        function rerenderPQCard(pq) {
+            const card = document.getElementById('pq-card-' + pq.id);
+            if (!card) return;
+
+            const votes = pq.votes || {};
+            const voterIds = Object.keys(votes);
+            const totalVotes = voterIds.length;
+            const myVote = votes[myUUID];
+            const hasVoted = myVote !== undefined;
+            const isQuiz = pq.mode === 'quiz';
+
+            const counts = pq.options.map(() => 0);
+            voterIds.forEach(uid => {
+                const idx = votes[uid];
+                if (idx >= 0 && idx < counts.length) counts[idx]++;
+            });
+
+            let optsHTML = '';
+            pq.options.forEach((optText, idx) => {
+                const c = counts[idx];
+                const pct = totalVotes > 0 ? Math.round((c / totalVotes) * 100) : 0;
+                const isSelected = myVote === idx;
+
+                let stateClass = '';
+                let iconHTML = '<i class="ph-bold ph-circle" style="opacity:0.45;flex-shrink:0;"></i>';
+
+                if (isQuiz && hasVoted) {
+                    stateClass = 'locked ';
+                    if (idx === pq.correct) {
+                        stateClass += 'correct';
+                        iconHTML = '<i class="ph-fill ph-check-circle" style="color:#059669;flex-shrink:0;"></i>';
+                    } else if (isSelected) {
+                        stateClass += 'wrong';
+                        iconHTML = '<i class="ph-fill ph-x-circle" style="color:#E11D48;flex-shrink:0;"></i>';
+                    }
+                } else if (!isQuiz && isSelected) {
+                    stateClass = 'selected';
+                    iconHTML = '<i class="ph-fill ph-check-circle" style="color:var(--accent);flex-shrink:0;"></i>';
+                }
+
+                const showBars = hasVoted || (!isQuiz && totalVotes > 0);
+                optsHTML += `
+                    <button class="pq-opt ${stateClass}" onclick="castPQVote('${pq.id}', ${idx})">
+                        <div class="pq-bar" style="width:${showBars ? pct : 0}%;"></div>
+                        <span class="pq-opt-label">${iconHTML}<span>${escapeHTML(optText)}</span></span>
+                        ${showBars ? `<span class="pq-opt-stat">${pct}% (${c})</span>` : ''}
+                    </button>
+                `;
+            });
+
+            const explainHTML = (isQuiz && hasVoted && pq.explain)
+                ? `<div class="pq-explain"><i class="ph-fill ph-lightbulb" style="color:#CA8A04;flex-shrink:0;margin-top:2px;"></i><span>${escapeHTML(pq.explain)}</span></div>`
+                : '';
+
+            card.innerHTML = `
+                <div class="pq-head">
+                    <span class="pq-badge ${isQuiz ? 'quiz' : 'poll'}">
+                        <i class="ph-bold ${isQuiz ? 'ph-exam' : 'ph-list-checks'}"></i>
+                        ${isQuiz ? 'Quiz' : 'Poll'}
+                    </span>
+                    <span class="pq-author">${escapeHTML(pq.sender)}</span>
+                </div>
+                <div class="pq-question">${escapeHTML(pq.question)}</div>
+                <div class="pq-options">${optsHTML}</div>
+                ${explainHTML}
+                <div class="pq-foot">
+                    <span>${totalVotes} ${totalVotes === 1 ? 'vote' : 'votes'}</span>
+                    <span>${formatTime(pq.ts)}</span>
+                </div>
+            `;
+        }
+
+        function castPQVote(pqId, optIdx) {
+            const pq = itemMap[pqId];
+            if (!pq) return;
+            if (pq.mode === 'quiz' && pq.votes && pq.votes[myUUID] !== undefined) {
+                return;
+            }
+            // Optimistic local update for instant feel
+            if (!pq.votes) pq.votes = {};
+            pq.votes[myUUID] = optIdx;
+            rerenderPQCard(pq);
+            saveStore();
+            playPop();
+
+            pubnub.publish({
+                channel: CHANNEL,
+                message: { type: 'pq_vote', pqId, uuid: myUUID, optIdx }
+            });
+        }
+
+        // =========================================================================
+        // 7. HOLD MENU (REPLY, COPY, EDIT, PIN, DELETE)
+        // =========================================================================
+        function attachHoldGesture(el, id) {
+            let timer = null;
+            const start = () => { timer = setTimeout(() => showHoldModal(id), 400); };
+            const end = () => { if (timer) clearTimeout(timer); };
+            el.addEventListener('touchstart', start, { passive: true });
+            el.addEventListener('touchend', end);
+            el.addEventListener('touchmove', end);
+            el.addEventListener('contextmenu', (e) => { e.preventDefault(); showHoldModal(id); });
+        }
+
+        function showHoldModal(id) {
+            const it = itemMap[id];
+            if (!it) return;
+            holdTarget = it;
+            playPop();
+
+            const snippet = it.type === 'pq' ? it.question : (it.text || 'Photo');
+            document.getElementById('hold-snippet').innerText = snippet;
+
+            const isMine = it.uuid === myUUID;
+            const canEdit = (isMine || isAdmin) && it.type === 'chat' && !!it.text;
+            const canDelete = isMine || isAdmin;
+
+            document.getElementById('btn-hold-edit').style.display = canEdit ? 'flex' : 'none';
+            document.getElementById('btn-hold-del').style.display = canDelete ? 'flex' : 'none';
+            document.getElementById('hold-modal').classList.add('open');
+        }
+
+        function closeHoldModal() {
+            document.getElementById('hold-modal').classList.remove('open');
+        }
+
+        function runHoldCmd(cmd) {
+            if (!holdTarget) return;
+            const it = holdTarget;
+            const content = it.type === 'pq' ? it.question : (it.text || 'Photo');
+            closeHoldModal();
+
+            if (cmd === 'reply') {
+                editTargetId = null;
+                replyTarget = { sender: it.sender, text: content.slice(0, 45) };
+                document.getElementById('status-title').innerText = `Replying to ${it.sender}`;
+                document.getElementById('status-text').innerText = replyTarget.text;
+                document.getElementById('status-bar').style.display = 'flex';
+                document.getElementById('chat-input').focus();
+            } else if (cmd === 'copy') {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(content).then(() => toast('Copied')).catch(() => {});
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = content;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    ta.remove();
+                    toast('Copied');
+                }
+            } else if (cmd === 'edit') {
+                if (it.uuid !== myUUID && !isAdmin) return;
+                editTargetId = it.id;
+                replyTarget = null;
+                document.getElementById('status-title').innerText = 'Editing Message';
+                document.getElementById('status-text').innerText = it.text || '';
+                document.getElementById('status-bar').style.display = 'flex';
+                const inp = document.getElementById('chat-input');
+                inp.value = it.text || '';
+                inp.focus();
+            } else if (cmd === 'pin') {
+                pubnub.publish({
+                    channel: CHANNEL,
+                    message: { type: 'pin', sender: it.sender, text: content.slice(0, 60) }
+                });
+            } else if (cmd === 'delete') {
+                if (it.uuid !== myUUID && !isAdmin) return;
+                pubnub.publish({ channel: CHANNEL, message: { type: 'delete', id: it.id } });
+            }
+        }
+
+        function clearStatusBar() {
+            replyTarget = null;
+            editTargetId = null;
+            document.getElementById('status-bar').style.display = 'none';
+        }
+
+        let lastTyp = 0;
+        function notifyTyping() {
+            if (Date.now() - lastTyp > 2000 && myName) {
+                lastTyp = Date.now();
+                pubnub.publish({ channel: CHANNEL, message: { type: 'typing', uuid: myUUID, sender: myName } });
+            }
+        }
+
+        // =========================================================================
+        // 8. ADMIN CONTROLS (SankalP ONLY)
+        // =========================================================================
+        function openAdminModal() {
+            if (!isAdmin) return;
+            requestPresencePing();
+            renderAdminUsers();
+            document.getElementById('admin-modal').classList.add('open');
+        }
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.remove('open');
+        }
+
+        function renderAdminUsers() {
+            const box = document.getElementById('admin-user-list');
+            if (!box) return;
+            const list = Object.values(liveUsers);
+            if (list.length === 0) {
+                box.innerHTML = '<div style="font-size:12px;color:var(--muted);text-align:center;padding:10px 0;">Scanning users...</div>';
+                return;
+            }
+            box.innerHTML = list.map(u => `
+                <div class="user-row">
+                    <div style="min-width:0;">
+                        <div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                            ${escapeHTML(u.name)} ${u.uuid === myUUID ? '(You)' : ''}
+                        </div>
+                        <div style="font-size:10px;font-weight:700;color:${u.muted ? 'var(--rose)' : '#059669'};">
+                            ${u.muted ? 'Muted' : 'Online'}
+                        </div>
+                    </div>
+                    ${u.uuid !== myUUID ? `
+                    <div class="u-actions">
+                        <button class="u-pill-btn" style="background:${u.muted ? '#A7F3D0' : 'var(--amber)'};" onclick="adminAct('${u.uuid}', 'mute', ${!u.muted})">
+                            ${u.muted ? 'Unmute' : 'Mute'}
+                        </button>
+                        <button class="u-pill-btn" style="background:var(--rose);color:#FFF;" onclick="adminAct('${u.uuid}', 'kick', true)">
+                            Kick
+                        </button>
+                    </div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function adminAct(targetUuid, sub, val) {
+            pubnub.publish({ channel: CHANNEL, message: { type: 'admin_cmd', targetUuid, sub, val } });
+            toast(`Sent: ${sub}`);
+        }
+
+        function adminClearRoom() {
+            closeAdminModal();
+            pubnub.publish({ channel: CHANNEL, message: { type: 'room_wipe' } });
+        }
+
+        // =========================================================================
+        // 9. TOAST
+        // =========================================================================
+        function toast(msg) {
+            const t = document.getElementById('toast-pill');
+            t.innerText = msg;
+            t.style.display = 'block';
+            clearTimeout(window._tst);
+            window._tst = setTimeout(() => { t.style.display = 'none'; }, 2000);
+        }
+    </script>
+</body>
+</html>
