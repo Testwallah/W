@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>कक्षा 12 गणित: संबंध एवं फलन - 50 MCQs</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Hindi (Noto Sans Devanagari) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #022c22 100%);
+            min-height: 100vh;
+            color: #ecfdf5;
+            overflow-x: hidden;
+        }
+
+        /* Greenish Glassmorphism Effect */
+        .glass-card {
+            background: rgba(6, 78, 59, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(52, 211, 153, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-option {
+            background: rgba(2, 44, 34, 0.65);
+            border: 1.5px solid rgba(52, 211, 153, 0.3);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-option:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .option-correct {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.85), rgba(5, 150, 105, 0.9)) !important;
+            border-color: #6ee7b7 !important;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+            color: #ffffff !important;
+        }
+
+        .option-wrong {
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.85), rgba(159, 18, 57, 0.9)) !important;
+            border-color: #fda4af !important;
+            box-shadow: 0 0 15px rgba(225, 29, 72, 0.5);
+            color: #ffffff !important;
+        }
+
+        /* Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .animate-slide {
+            animation: fadeInSlide 0.35s ease-out forwards;
+        }
+
+        /* Subtle Mathematical Grid Background */
+        .math-bg {
+            background-image: 
+                radial-gradient(rgba(52, 211, 153, 0.15) 1px, transparent 1px),
+                linear-gradient(to right, rgba(52, 211, 153, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(52, 211, 153, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px, 48px 48px, 48px 48px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #022c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="math-bg flex flex-col items-center justify-start min-h-screen p-2 sm:p-4">
+
+    <!-- Main Mobile App Container (Optimized for 360px+) -->
+    <div class="w-full max-w-[420px] flex flex-col min-h-[96vh] relative">
+
+        <!-- Top Navigation Bar (With Back Button to index.html) -->
+        <header class="glass-card rounded-2xl p-3 mb-3 flex items-center justify-between sticky top-2 z-50">
+            <a href="index.html" class="flex items-center gap-1.5 bg-emerald-950/80 hover:bg-emerald-800/80 active:scale-95 transition-all text-emerald-300 border border-emerald-500/40 px-3 py-1.5 rounded-xl text-xs font-semibold shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>वापस</span>
+            </a>
+            <div class="text-right">
+                <h1 class="text-xs font-bold text-emerald-100 leading-tight">संबंध एवं फलन</h1>
+                <p class="text-[10px] text-emerald-400 font-medium">कक्षा 12 गणित • NCERT</p>
+            </div>
+        </header>
+
+        <!-- Dynamic Background Decorative SVG (Venn / Function theme) -->
+        <div class="fixed top-20 right-[-20px] opacity-10 pointer-events-none animate-float z-0">
+            <svg width="120" height="120" viewBox="0 0 100 100" fill="none" stroke="#34d399" stroke-width="2">
+                <circle cx="38" cy="50" r="28" />
+                <circle cx="62" cy="50" r="28" />
+            </svg>
+        </div>
+
+        <!-- SCREEN 1: START / WELCOME SCREEN -->
+        <main id="start-screen" class="glass-card rounded-3xl p-5 flex flex-col items-center text-center my-auto animate-slide z-10">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-900/50 mb-4 border border-emerald-200/40">
+                <i data-lucide="sigma" class="w-10 h-10 text-white"></i>
+            </div>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-bold px-3 py-1 rounded-full mb-2">
+                UP BOARD • NEW SYLLABUS
+            </span>
+            <h2 class="text-xl font-extrabold text-white mb-1">अध्याय 1: संबंध एवं फलन</h2>
+            <p class="text-xs text-emerald-200/90 mb-5 leading-relaxed">
+                50 महत्वपूर्ण बहुविकल्पीय प्रश्न (MCQs) पूर्ण हिंदी में। हर उत्तर के साथ 2-3 लाइनों की व्याख्या और कोई टाइमर नहीं!
+            </p>
+
+            <!-- Feature Grid -->
+            <div class="grid grid-cols-2 gap-2.5 w-full mb-6 text-left">
+                <div class="bg-emerald-950/60 border border-emerald-500/20 rounded-xl p-2.5 flex items-center gap-2">
+                    <i data-lucide="layers" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                    <div>
+                        <p class="text-[11px] font-bold text-white">50 MCQs</p>
+                        <p class="text-[9px] text-emerald-300">संपूर्ण अध्याय</p>
+                    </div>
+                </div>
+                <div class="bg-emerald-950/60 border border-emerald-500/20 rounded-xl p-2.5 flex items-center gap-2">
+                    <i data-lucide="infinity" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                    <div>
+                        <p class="text-[11px] font-bold text-white">कोई टाइमर नहीं</p>
+                        <p class="text-[9px] text-emerald-300">आराम से सीखें</p>
+                    </div>
+                </div>
+                <div class="bg-emerald-950/60 border border-emerald-500/20 rounded-xl p-2.5 flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                    <div>
+                        <p class="text-[11px] font-bold text-white">सटीक व्याख्या</p>
+                        <p class="text-[9px] text-emerald-300">कॉन्सेप्ट क्लियर</p>
+                    </div>
+                </div>
+                <div class="bg-emerald-950/60 border border-emerald-500/20 rounded-xl p-2.5 flex items-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                    <div>
+                        <p class="text-[11px] font-bold text-white">रिव्यू मोड</p>
+                        <p class="text-[9px] text-emerald-300">गलत प्रश्न देखें</p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-emerald-950 font-extrabold text-sm shadow-lg shadow-emerald-500/30 active:scale-95 transition-all flex items-center justify-center gap-2">
+                <span>क्विज़ शुरू करें</span>
+                <i data-lucide="play" class="w-4 h-4 fill-emerald-950"></i>
+            </button>
+        </main>
+
+        <!-- SCREEN 2: QUIZ SCREEN -->
+        <main id="quiz-screen" class="hidden flex-col flex-1 z-10 animate-slide">
+            <!-- Progress Bar & Question Counter -->
+            <div class="glass-card rounded-2xl p-3 mb-3">
+                <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                    <span class="text-emerald-300 flex items-center gap-1">
+                        <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                        प्रश्न <span id="q-current">1</span> / 50
+                    </span>
+                    <span class="text-emerald-100 bg-emerald-500/20 px-2 py-0.5 rounded-md border border-emerald-400/20 flex items-center gap-1">
+                        <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        स्कोर: <span id="score-live">0</span>
+                    </span>
+                </div>
+                <div class="w-full bg-emerald-950/90 h-2 rounded-full overflow-hidden border border-emerald-500/20">
+                    <div id="progress-bar" class="bg-gradient-to-r from-emerald-400 to-teal-300 h-full rounded-full transition-all duration-300" style="width: 2%;"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-4 mb-3">
+                <h3 id="question-text" class="text-[15px] font-bold text-white leading-snug mb-4">
+                    प्रश्न यहाँ लोड होगा...
+                </h3>
+
+                <!-- Options List -->
+                <div id="options-container" class="flex flex-col gap-2.5">
+                    <!-- Dynamic Options -->
+                </div>
+            </div>
+
+            <!-- Explanation Box (Hidden initially) -->
+            <div id="explanation-box" class="hidden glass-card rounded-2xl p-3.5 mb-3 border-l-4 border-l-emerald-400 animate-slide">
+                <div class="flex items-center gap-1.5 mb-1">
+                    <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-300"></i>
+                    <span class="text-xs font-bold text-emerald-300">व्याख्या एवं महत्वपूर्ण तथ्य</span>
+                </div>
+                <p id="explanation-text" class="text-xs text-emerald-50 leading-relaxed"></p>
+            </div>
+
+            <!-- Next Button Container -->
+            <div class="mt-auto pt-2 pb-4">
+                <button id="next-btn" onclick="nextQuestion()" class="hidden w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-950 font-extrabold text-sm shadow-lg shadow-emerald-500/30 active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <span id="next-btn-text">अगला प्रश्न</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </main>
+
+        <!-- SCREEN 3: RESULT & REVIEW SCREEN -->
+        <main id="result-screen" class="hidden flex-col z-10 animate-slide pb-6">
+            <div class="glass-card rounded-3xl p-5 text-center mb-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mb-3">
+                    <i data-lucide="trophy" class="w-8 h-8 text-emerald-300"></i>
+                </div>
+                <h2 class="text-lg font-extrabold text-white mb-1">परिणाम तैयार है!</h2>
+                <p id="result-msg" class="text-xs text-emerald-300 mb-4">अच्छा प्रयास जारी रखें।</p>
+
+                <div class="grid grid-cols-3 gap-2 mb-4">
+                    <div class="bg-emerald-950/70 rounded-xl p-2.5 border border-emerald-500/20">
+                        <p class="text-[10px] text-emerald-300">कुल प्रश्न</p>
+                        <p class="text-base font-extrabold text-white">50</p>
+                    </div>
+                    <div class="bg-emerald-950/70 rounded-xl p-2.5 border border-emerald-500/40">
+                        <p class="text-[10px] text-emerald-400">सही उत्तर</p>
+                        <p id="final-correct" class="text-base font-extrabold text-emerald-300">0</p>
+                    </div>
+                    <div class="bg-rose-950/60 rounded-xl p-2.5 border border-rose-500/40">
+                        <p class="text-[10px] text-rose-300">गलत उत्तर</p>
+                        <p id="final-wrong" class="text-base font-extrabold text-rose-300">0</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <button onclick="restartQuiz()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-emerald-950 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>पुनः खेलें</span>
+                    </button>
+                    <a href="index.html" class="flex-1 py-3 rounded-xl bg-emerald-950/80 border border-emerald-400/40 text-emerald-200 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-all">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span>होम पेज</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Wrong Answers Review Section -->
+            <div class="glass-card rounded-3xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
+                        <i data-lucide="alert-circle" class="w-4 h-4 text-rose-400"></i>
+                        गलत हुए प्रश्नों की समीक्षा
+                    </h3>
+                    <span id="wrong-badge" class="text-[10px] bg-rose-500/20 text-rose-300 border border-rose-400/30 px-2 py-0.5 rounded-full font-bold">0</span>
+                </div>
+                <div id="wrong-list" class="flex flex-col gap-3">
+                    <!-- Dynamic wrong questions -->
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        // 50 High-Quality NCERT Class 12 Maths Chapter 1 (Relations and Functions) MCQs in Hindi
+        const questions = [
+            {
+                q: "यदि समुच्चय A = {1, 2, 3} है, तो A में कुल कितने संबंध (Relations) परिभाषित किए जा सकते हैं?",
+                options: ["6", "9", "2⁹ (512)", "2³ (8)"],
+                ans: 2,
+                exp: "समुच्चय A में n अवयव होने पर A × A में n² अवयव होते हैं। इसलिए कुल संबंधों की संख्या 2^(n²) होती है। यहाँ n = 3 है, अतः 2^(3²) = 2⁹ = 512।"
+            },
+            {
+                q: "एक संबंध R समुच्चय A पर 'स्वतुल्य' (Reflexive) कहलाता है यदि प्रत्येक a ∈ A के लिए:",
+                options: ["(a, b) ∈ R ⇒ (b, a) ∈ R", "(a, a) ∈ R", "(a, b) ∈ R और (b, c) ∈ R ⇒ (a, c) ∈ R", "उपरोक्त में से कोई नहीं"],
+                ans: 1,
+                exp: "स्वतुल्य संबंध का अर्थ है कि समुच्चय का प्रत्येक अवयव स्वयं से संबंधित हो, अर्थात प्रत्येक a ∈ A के लिए (a, a) ∈ R होना चाहिए।"
+            },
+            {
+                q: "यदि संबंध R समुच्चय A = {1, 2, 3} पर R = {(1, 2), (2, 1)} द्वारा परिभाषित है, तो R है:",
+                options: ["स्वतुल्य", "सममित", "संक्रामक", "तुल्यता संबंध"],
+                ans: 1,
+                exp: "यहाँ (1, 2) ∈ R तथा (2, 1) ∈ R भी मौजूद है, इसलिए यह सममित (Symmetric) है। किंतु (1, 1) ∉ R होने से स्वतुल्य और (1, 1) न होने से संक्रामक नहीं है।"
+            },
+            {
+                q: "समुच्चय A = {1, 2, 3} पर परिभाषित सबसे छोटा तुल्यता संबंध (Equivalence Relation) कौन-सा है?",
+                options: ["R = {(1,1), (2,2), (3,3)}", "R = A × A", "R = {(1,2), (2,1)}", "R = φ"],
+                ans: 0,
+                exp: "तत्समक संबंध I_A = {(1,1), (2,2), (3,3)} सदैव स्वतुल्य, सममित और संक्रामक होता है, और यह सबसे छोटा तुल्यता संबंध है।"
+            },
+            {
+                q: "फलन f : R → R, f(x) = x² किस प्रकार का फलन है?",
+                options: ["एकैकी और आच्छादक", "एकैकी किंतु आच्छादक नहीं", "न तो एकैकी और न ही आच्छादक", "आच्छादक किंतु एकैकी नहीं"],
+                ans: 2,
+                exp: "चूँकि f(-1) = f(1) = 1, इसलिए यह एकैकी (Injective) नहीं है। साथ ही ऋणात्मक वास्तविक संख्याओं का कोई पूर्व-प्रतिबिंब नहीं है, इसलिए आच्छादक (Surjective) भी नहीं है।"
+            },
+            {
+                q: "यदि n(A) = 3 और n(B) = 2 हो, तो A से B में कुल कितने फलन (Functions) संभव हैं?",
+                options: ["6", "8", "9", "12"],
+                ans: 1,
+                exp: "समुच्चय A से B में कुल फलनों की संख्या [n(B)]^n(A) होती है। यहाँ n(A)=3 और n(B)=2 है, अतः कुल फलन = 2³ = 8।"
+            },
+            {
+                q: "समुच्चय A = {1, 2, 3, 4} पर परिभाषित कुल एकैकी आच्छादक (Bijective) फलनों की संख्या है:",
+                options: ["4", "16", "24", "256"],
+                ans: 2,
+                exp: "किसी परिमित समुच्चय A (जिसमें n अवयव हों) से स्वयं A पर एकैकी आच्छादक फलनों की संख्या n! होती है। यहाँ 4! = 4×3×2×1 = 24।"
+            },
+            {
+                q: "एक संबंध जो स्वतुल्य, सममित और संक्रामक तीनों होता है, क्या कहलाता है?",
+                options: ["रिक्‍त संबंध", "सार्वत्रिक संबंध", "तुल्यता संबंध", "तत्समक संबंध"],
+                ans: 2,
+                exp: "गणित में वह संबंध जो स्वतुल्य (Reflexive), सममित (Symmetric) और संक्रामक (Transitive) तीनों गुणों को संतुष्ट करता है, तुल्यता संबंध (Equivalence Relation) कहलाता है।"
+            },
+            {
+                q: "फलन f : R → R, f(x) = 3x + 4 है:",
+                options: ["केवल एकैकी", "केवल आच्छादक", "एकैकी तथा आच्छादक दोनों", "न एकैकी न आच्छादक"],
+                ans: 2,
+                exp: "यह एक रैखिक बहुपद फलन है। प्रत्येक रैखिक फलन f(x) = ax + b (जहाँ a ≠ 0) वास्तविक संख्याओं के समुच्चय R पर एकैकी और आच्छादक (Bijective) होता है।"
+            },
+            {
+                q: "माना R समुच्चय N में R = {(a, b) : a = b - 2, b > 6} द्वारा प्रदत्त संबंध है। सही उत्तर चुनिए:",
+                options: ["(2, 4) ∈ R", "(3, 8) ∈ R", "(6, 8) ∈ R", "(8, 7) ∈ R"],
+                ans: 2,
+                exp: "शर्त b > 6 के अनुसार विकल्प (6, 8) में b = 8 > 6 है और a = 8 - 2 = 6 भी सही बैठता है। इसलिए (6, 8) ∈ R।"
+            },
+            {
+                q: "समुच्चय {1, 2, 3} में (1, 2) को अंतर्विष्ट करने वाले कुल कितने तुल्यता संबंध हैं?",
+                options: ["1", "2", "3", "4"],
+                ans: 1,
+                exp: "दो ही तुल्यता संबंध संभव हैं: पहला R₁ = {(1,1),(2,2),(3,3),(1,2),(2,1)} और दूसरा सार्वत्रिक संबंध R₂ = A × A।"
+            },
+            {
+                q: "फलन f : R → R, f(x) = [x] (महत्तम पूर्णांक फलन) है:",
+                options: ["एकैकी और आच्छादक", "केवल एकैकी", "केवल आच्छादक", "न तो एकैकी और न आच्छादक"],
+                ans: 3,
+                exp: "f(1.2) = 1 और f(1.9) = 1 होने से यह एकैकी नहीं है। इसका परिसर केवल पूर्णांक (Z) होता है, वास्तविक संख्याएँ नहीं, इसलिए आच्छादक भी नहीं है।"
+            },
+            {
+                q: "एकैकी फलन को अंग्रेजी में क्या कहते हैं?",
+                options: ["Surjective Function", "Injective Function", "Bijective Function", "Constant Function"],
+                ans: 1,
+                exp: "एकैकी फलन को Injective Function कहते हैं, आच्छादक को Surjective और दोनों को मिलाकर Bijective (एकैकी आच्छादक) कहते हैं।"
+            },
+            {
+                q: "समुच्चय A पर समतल में सभी त्रिभुजों के लिए 'सर्वांगसमता' का संबंध है:",
+                options: ["केवल स्वतुल्य", "केवल सममित", "केवल संक्रामक", "तुल्यता संबंध"],
+                ans: 3,
+                exp: "प्रत्येक त्रिभुज स्वयं के सर्वांगसम होता है (स्वतुल्य), T₁≅T₂ ⇒ T₂≅T₁ (सममित), और T₁≅T₂, T₂≅T₃ ⇒ T₁≅T₃ (संक्रामक)। अतः यह तुल्यता संबंध है।"
+            },
+            {
+                q: "यदि f : R → R, f(x) = x³ द्वारा परिभाषित है, तो f है:",
+                options: ["एकैकी और आच्छादक", "केवल एकैकी", "केवल आच्छादक", "अचर फलन"],
+                ans: 0,
+                exp: "यदि x₁³ = x₂³ तो वास्तविक संख्याओं के लिए x₁ = x₂ होता है (एकैकी)। साथ ही प्रत्येक y ∈ R के लिए घनमूल x = y^(1/3) ∈ R विद्यमान है (आच्छादक)।"
+            },
+            {
+                q: "फलन f : R → R, f(x) = |x| (मापांक फलन) है:",
+                options: ["एकैकी", "आच्छादक", "एकैकी और आच्छादक", "न तो एकैकी और न आच्छादक"],
+                ans: 3,
+                exp: "f(-2) = f(2) = 2 होने से यह एकैकी नहीं है। इसका परिसर केवल अऋणात्मक वास्तविक संख्याएँ [0, ∞) है, इसलिए यह आच्छादक भी नहीं है।"
+            },
+            {
+                q: "किसी समुच्चय A में अवयवों की संख्या 2 है, तो A × A में अवयवों की संख्या होगी:",
+                options: ["2", "4", "8", "16"],
+                ans: 1,
+                exp: "कार्तीय गुणन के नियम के अनुसार n(A × B) = n(A) × n(B)। यहाँ n(A) = 2 है, अतः n(A × A) = 2 × 2 = 4।"
+            },
+            {
+                q: "यदि R समुच्चय A पर रिक्त संबंध (Empty Relation) है, तो R =",
+                options: ["A × A", "φ", "{(a, a) : a ∈ A}", "A"],
+                ans: 1,
+                exp: "जब समुच्चय A का कोई भी अवयव A के किसी भी अवयव से संबंधित नहीं होता है, तो उसे रिक्त संबंध (R = φ ⊂ A × A) कहते हैं।"
+            },
+            {
+                q: "वास्तविक संख्याओं के समुच्चय R में संबंध 'से कम है' (<) होता है:",
+                options: ["केवल स्वतुल्य", "केवल सममित", "केवल संक्रामक", "तुल्यता संबंध"],
+                ans: 2,
+                exp: "कोई संख्या स्वयं से छोटी नहीं होती (अस्वतुल्य), और a < b ⇒ b < a संभव नहीं (असममित), किंतु a < b और b < c ⇒ a < c सदैव सत्य है (संक्रामक)।"
+            },
+            {
+                q: "समुच्चय A = {1, 2, 3} से स्वयं A पर कुल कितने एकैकी (One-one) फलन परिभाषित होंगे?",
+                options: ["3", "6", "9", "27"],
+                ans: 1,
+                exp: "समान अवयवों वाले परिमित समुच्चयों के बीच एकैकी फलनों की संख्या n! होती है। यहाँ 3! = 3 × 2 × 1 = 6।"
+            },
+            {
+                q: "यदि n(A) = 3 और n(B) = 4 हो, तो A से B में कुल कितने एकैकी (Injective) फलन संभव हैं?",
+                options: ["12", "24", "64", "81"],
+                ans: 1,
+                exp: "यदि n(A) = m और n(B) = n (जहाँ m ≤ n) हो, तो एकैकी फलनों की संख्या ⁿPₘ होती है। यहाँ ⁴P₃ = 4 × 3 × 2 = 24।"
+            },
+            {
+                q: "समुच्चय {a, b, c} पर परिभाषित R = {(a, a), (b, b), (c, c)} कौन-सा संबंध है?",
+                options: ["केवल स्वतुल्य", "केवल सममित", "केवल संक्रामक", "तत्समक एवं तुल्यता दोनों"],
+                ans: 3,
+                exp: "प्रत्येक अवयव केवल स्वयं से संबंधित है, इसलिए यह तत्समक संबंध है। साथ ही यह स्वतुल्य, सममित और संक्रामक होने से तुल्यता संबंध भी है।"
+            },
+            {
+                q: "फलन f : N → N, f(x) = 2x द्वारा परिभाषित है, तो f है:",
+                options: ["एकैकी और आच्छादक", "एकैकी किंतु आच्छादक नहीं", "आच्छादक किंतु एकैकी नहीं", "न एकैकी न आच्छादक"],
+                ans: 1,
+                exp: "2x₁ = 2x₂ ⇒ x₁ = x₂ (एकैकी है)। किंतु विषम प्राकृत संख्याओं जैसे 1, 3, 5 का सहप्रांत N में कोई पूर्व-प्रतिबिंब नहीं है, इसलिए आच्छादक नहीं है।"
+            },
+            {
+                q: "यदि f : A → B एक आच्छादक फलन है, तो फलन का परिसर (Range) बराबर होता है:",
+                options: ["प्रांत (Domain) के", "सहप्रांत (Codomain) के", "रिक्त समुच्चय के", "उपरोक्त में से कोई नहीं"],
+                ans: 1,
+                exp: "आच्छादक (Surjective) फलन की परिभाषा के अनुसार सहप्रांत के प्रत्येक अवयव का प्रांत में पूर्व-प्रतिबिंब होना चाहिए, अर्थात Range(f) = Codomain(B)।"
+            },
+            {
+                q: "फलन f : R → R, f(x) = sin(x) है:",
+                options: ["एकैकी", "आच्छादक", "एकैकी और आच्छादक", "न तो एकैकी और न आच्छादक"],
+                ans: 3,
+                exp: "sin(0) = sin(π) = 0 होने से एकैकी नहीं है। इसका परिसर [-1, 1] होता है जबकि सहप्रांत R है, इसलिए यह आच्छादक भी नहीं है।"
+            },
+            {
+                q: "समुच्चय {1, 2, 3} में तुल्यता संबंधों की कुल संख्या (Bell Number B₃) कितनी होती है?",
+                options: ["3", "4", "5", "6"],
+                ans: 2,
+                exp: "किसी समुच्चय में 3 अवयव होने पर कुल संभव विभाजनों (Partitions) की संख्या 5 होती है, इसलिए कुल 5 तुल्यता संबंध बनते हैं।"
+            },
+            {
+                q: "फलन f(x) = x⁴ (जहाँ f : R → R) है:",
+                options: ["एकैकी आच्छादक", "बहु-एक आच्छादक", "एकैकी किंतु आच्छादक नहीं", "न एकैकी न आच्छादक"],
+                ans: 3,
+                exp: "f(-1) = f(1) = 1 (बहु-एक है, एकैकी नहीं) और इसका मान कभी ऋणात्मक नहीं होता (आच्छादक नहीं)।"
+            },
+            {
+                q: "यदि A = {1, 2} और B = {3, 4} हो, तो A से B में कुल संबंधों की संख्या होगी:",
+                options: ["4", "8", "16", "32"],
+                ans: 2,
+                exp: "A × B में अवयव = 2 × 2 = 4। अतः A से B में कुल संबंध = 2⁴ = 16।"
+            },
+            {
+                q: "फलन f : R → R, f(x) = eˣ है:",
+                options: ["एकैकी और आच्छादक", "एकैकी किंतु आच्छादक नहीं", "आच्छादक किंतु एकैकी नहीं", "न एकैकी न आच्छादक"],
+                ans: 1,
+                exp: "घातांकी फलन eˣ निरंतर वर्धमान है, इसलिए एकैकी है। किंतु eˣ सदैव धनात्मक होता है, अतः ऋणात्मक संख्याओं के कारण आच्छादक नहीं है।"
+            },
+            {
+                q: "पूर्णांकों के समुच्चय Z में संबंध R = {(a, b) : a - b, 2 से विभाज्य है} है:",
+                options: ["केवल स्वतुल्य", "केवल सममित", "तुल्यता संबंध", "संक्रामक नहीं"],
+                ans: 2,
+                exp: "a-a=0 (2 से विभाज्य), a-b विभाज्य ⇒ b-a विभाज्य, और a-b व b-c विभाज्य ⇒ (a-b)+(b-c)=a-c विभाज्य। अतः यह तुल्यता संबंध है।"
+            },
+            {
+                q: "यदि R समुच्चय A पर 'सममित' (Symmetric) संबंध है, तो:",
+                options: ["R = R⁻¹", "R ∩ R⁻¹ = φ", "R ⊂ A", "इनमें से कोई नहीं"],
+                ans: 0,
+                exp: "किसी सममित संबंध में (a, b) ∈ R होने पर (b, a) ∈ R होता है, जिसका सीधा अर्थ है कि संबंध अपने व्युत्क्रम संबंध (R⁻¹) के बराबर होता है।"
+            },
+            {
+                q: "एक फलन f : A → B जहाँ n(A) > n(B) है, वह कभी नहीं हो सकता:",
+                options: ["आच्छादक", "एकैकी", "बहु-एक", "अचर"],
+                ans: 1,
+                exp: "कबूतरखाना सिद्धांत (Pigeonhole Principle) के अनुसार यदि प्रांत में अवयव सहप्रांत से अधिक हों, तो कम से कम दो अवयवों का एक ही प्रतिबिंब होगा, अतः यह एकैकी नहीं हो सकता।"
+            },
+            {
+                q: "एक फलन f : A → B जहाँ n(A) < n(B) है, वह कभी नहीं हो सकता:",
+                options: ["एकैकी", "आच्छादक", "अचर", "बहु-एक"],
+                ans: 1,
+                exp: "यदि प्रांत में सहप्रांत से कम अवयव हों, तो सहप्रांत के कुछ अवयव अवश्य खाली रह जाएँगे जिनका कोई पूर्व-प्रतिबिंब नहीं होगा, इसलिए आच्छादक संभव नहीं।"
+            },
+            {
+                q: "समुच्चय {1, 2, 3} में (1, 2) और (1, 3) को अंतर्विष्ट करने वाले कितने संबंध हैं जो स्वतुल्य और सममित हों किंतु संक्रामक नहीं?",
+                options: ["1", "2", "3", "4"],
+                ans: 0,
+                exp: "NCERT का प्रसिद्ध प्रश्न: ऐसा केवल 1 संबंध R = {(1,1),(2,2),(3,3),(1,2),(2,1),(1,3),(3,1)} है। इसमें (2,1) और (1,3) है पर (2,3) नहीं।"
+            },
+            {
+                q: "किसी समतल में स्थित रेखाओं के समुच्चय L में 'लंबवत होने का संबंध' (⊥) है:",
+                options: ["स्वतुल्य", "सममित", "संक्रामक", "तुल्यता"],
+                ans: 1,
+                exp: "कोई रेखा स्वयं पर लंबवत नहीं होती (अस्वतुल्य), L₁ ⊥ L₂ ⇒ L₂ ⊥ L₁ (सममित), किंतु L₁ ⊥ L₂ और L₂ ⊥ L₃ ⇒ L₁ ∥ L₃ होता है (असंक्रामक)।"
+            },
+            {
+                q: "समतल में स्थित रेखाओं के समुच्चय L में 'समांतर होने का संबंध' (∥) है:",
+                options: ["केवल स्वतुल्य", "केवल सममित", "केवल संक्रामक", "तुल्यता संबंध"],
+                ans: 3,
+                exp: "प्रत्येक रेखा स्वयं के समांतर होती है, L₁ ∥ L₂ ⇒ L₂ ∥ L₁ और L₁ ∥ L₂, L₂ ∥ L₃ ⇒ L₁ ∥ L₃। अतः समांतरता एक तुल्यता संबंध है।"
+            },
+            {
+                q: "फलन f : R → R, f(x) = cos(x) किस प्रकार का फलन है?",
+                options: ["एकैकी", "आच्छादक", "एकैकी आच्छादक", "न एकैकी न आच्छादक"],
+                ans: 3,
+                exp: "cos(0) = cos(2π) = 1 होने से एकैकी नहीं है। इसका परिसर [-1, 1] है न कि संपूर्ण R, इसलिए यह आच्छादक भी नहीं है।"
+            },
+            {
+                q: "यदि संबंध R = {(x, y) : x = y²} वास्तविक संख्याओं पर हो, तो यह है:",
+                options: ["स्वतुल्य", "सममित", "संक्रामक", "इनमें से कोई नहीं"],
+                ans: 3,
+                exp: "x = 2 के लिए 2 ≠ 2² (अस्वतुल्य), (4,2) ∈ R पर (2,4) ∉ R (असममित), और (16,4),(4,2) ∈ R पर (16,2) ∉ R (असंक्रामक)।"
+            },
+            {
+                q: "अचर फलन (Constant Function) f : R → R, f(x) = 5 है:",
+                options: ["एकैकी", "आच्छादक", "एकैकी और आच्छादक", "न तो एकैकी और न आच्छादक"],
+                ans: 3,
+                exp: "सभी x के मानों के लिए उत्तर केवल 5 आता है। अतः यह एक से अधिक अवयवों को 5 से जोड़ता है (एकैकी नहीं) और बाकी सभी संख्याएँ छूट जाती हैं (आच्छादक नहीं)।"
+            },
+            {
+                q: "यदि A = {1, 2, 3} है, तो समुच्चय A पर 'सार्वत्रिक संबंध' (Universal Relation) में कितने क्रमित युग्म होंगे?",
+                options: ["3", "6", "9", "512"],
+                ans: 2,
+                exp: "सार्वत्रिक संबंध R = A × A होता है। यहाँ n(A) = 3 है, इसलिए A × A में क्रमित युग्मों की संख्या 3 × 3 = 9 होगी।"
+            },
+            {
+                q: "समुच्चय A पर परिभाषित चिह्न फलन (Signum Function) f : R → R का परिसर (Range) क्या होता है?",
+                options: ["R", "{-1, 0, 1}", "[0, ∞)", "(-1, 1)"],
+                ans: 1,
+                exp: "चिह्न फलन का मान x > 0 के लिए 1, x = 0 के लिए 0 और x < 0 के लिए -1 होता है। अतः इसका परिसर केवल {-1, 0, 1} है।"
+            },
+            {
+                q: "यदि f : Z → Z, f(x) = x² द्वारा परिभाषित हो, तो f है:",
+                options: ["एकैकी और आच्छादक", "केवल एकैकी", "केवल आच्छादक", "न एकैकी न आच्छादक"],
+                ans: 3,
+                exp: "f(-2) = f(2) = 4 होने से एकैकी नहीं है। साथ ही 2, 3 जैसे पूर्णांक किसी पूर्णांक के वर्ग नहीं हैं, अतः यह आच्छादक भी नहीं है।"
+            },
+            {
+                q: "समुच्चय A = {1, 2, 3, 4} पर परिभाषित संबंध R = {(1, 2), (2, 2), (1, 1), (4, 4), (1, 3), (3, 3), (3, 2)} है:",
+                options: ["स्वतुल्य तथा सममित किंतु संक्रामक नहीं", "स्वतुल्य तथा संक्रामक किंतु सममित नहीं", "सममित तथा संक्रामक किंतु स्वतुल्य नहीं", "तुल्यता संबंध"],
+                ans: 1,
+                exp: "सभी (a,a) मौजूद हैं (स्वतुल्य) और शर्त के अनुसार संक्रामक भी है। किंतु (1,2) ∈ R है पर (2,1) ∉ R, इसलिए सममित नहीं है।"
+            },
+            {
+                q: "यदि समुच्चय A में 4 अवयव हों, तो A में कुल स्वतुल्य संबंधों की संख्या का सूत्र क्या है?",
+                options: ["2ⁿ", "2^(n²)", "2^(n² - n)", "2^(n(n+1)/2)"],
+                ans: 2,
+                exp: "स्वतुल्य संबंध में n विकर्ण अवयव (a, a) होने अनिवार्य हैं, जबकि शेष n² - n अवयव स्वतंत्र होते हैं। अतः कुल स्वतुल्य संबंध = 2^(n² - n)।"
+            },
+            {
+                q: "किसी समुच्चय A में n अवयव हों, तो A में कुल सममित संबंधों की संख्या का सूत्र है:",
+                options: ["2^(n² - n)", "2^(n(n+1)/2)", "2ⁿ", "n!"],
+                ans: 1,
+                exp: "सममित संबंध के लिए विकर्ण के n अवयव तथा ऊपरी त्रिभुज के n(n-1)/2 अवयव चुने जा सकते हैं, जिनका योग n(n+1)/2 होता है। अतः संख्या = 2^(n(n+1)/2)।"
+            },
+            {
+                q: "समुच्चय N में संबंध R = {(a, b) : a, b को विभाजित करता है} है:",
+                options: ["केवल स्वतुल्य", "स्वतुल्य और संक्रामक किंतु सममित नहीं", "तुल्यता संबंध", "सममित और संक्रामक"],
+                ans: 1,
+                exp: "प्रत्येक संख्या स्वयं को विभाजित करती है (स्वतुल्य), और a|b व b|c ⇒ a|c (संक्रामक)। किंतु 2, 4 को विभाजित करता है पर 4, 2 को नहीं (असममित)।"
+            },
+            {
+                q: "यदि f : R → R, f(x) = 1/x (जहाँ x ≠ 0) परिभाषित है, तो f(x) है:",
+                options: ["एकैकी और आच्छादक", "केवल एकैकी", "केवल आच्छादक", "न एकैकी न आच्छादक"],
+                ans: 0,
+                exp: "1/x₁ = 1/x₂ ⇒ x₁ = x₂ (एकैकी)। साथ ही प्रत्येक शून्येतर वास्तविक संख्या y के लिए x = 1/y ∈ R* मौजूद है (आच्छादक)।"
+            },
+            {
+                q: "समुच्चय A = {1, 2, 3} में परिभाषित संबंध R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)} है:",
+                options: ["केवल स्वतुल्य", "केवल सममित", "स्वतुल्य और संक्रामक", "तुल्यता संबंध"],
+                ans: 0,
+                exp: "(1,1),(2,2),(3,3) होने से स्वतुल्य है। (2,1) न होने से सममित नहीं और (1,2),(2,3) के बावजूद (1,3) न होने से संक्रामक भी नहीं है।"
+            },
+            {
+                q: "एक संबंध जो 'तत्समक संबंध' (Identity Relation) है, वह सदैव होता है:",
+                options: ["केवल स्वतुल्य", "केवल सममित", "तुल्यता संबंध", "रिक्त संबंध"],
+                ans: 2,
+                exp: "तत्समक संबंध I = {(a, a) : a ∈ A} हमेशा स्वतुल्य, सममित और संक्रामक तीनों गुणों का पालन करता है, अतः यह एक तुल्यता संबंध है।"
+            },
+            {
+                q: "यदि f : {1, 2, 3} → {a, b, c} इस प्रकार है कि f(1)=a, f(2)=b, f(3)=c, तो f है:",
+                options: ["एकैकी आच्छादक (Bijective)", "बहु-एक आच्छादक", "एकैकी किंतु आच्छादक नहीं", "अचर फलन"],
+                ans: 0,
+                exp: "प्रांत के भिन्न अवयवों के प्रतिबिंब भिन्न हैं (एकैकी) और सहप्रांत {a, b, c} का कोई भी अवयव खाली नहीं है (आच्छादक)। अतः यह Bijective है।"
+            }
+        ];
+
+        // App State
+        let currentIdx = 0;
+        let score = 0;
+        let wrongQuestions = [];
+        let answered = false;
+
+        // DOM Elements
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const qCurrentEl = document.getElementById('q-current');
+        const scoreLiveEl = document.getElementById('score-live');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationBox = document.getElementById('explanation-box');
+        const explanationText = document.getElementById('explanation-text');
+        const nextBtn = document.getElementById('next-btn');
+        const nextBtnText = document.getElementById('next-btn-text');
+
+        // Initialize Lucide icons
+        function refreshIcons() {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // Start Quiz
+        function startQuiz() {
+            currentIdx = 0;
+            score = 0;
+            wrongQuestions = [];
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            quizScreen.classList.add('flex');
+            loadQuestion();
+        }
+
+        // Load Question
+        function loadQuestion() {
+            answered = false;
+            const qObj = questions[currentIdx];
+            
+            qCurrentEl.textContent = currentIdx + 1;
+            scoreLiveEl.textContent = score;
+            progressBar.style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+            
+            questionText.textContent = `${currentIdx + 1}. ${qObj.q}`;
+            optionsContainer.innerHTML = '';
+            explanationBox.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            const labels = ['A', 'B', 'C', 'D'];
+            qObj.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'glass-option w-full p-3 rounded-2xl text-left flex items-center gap-3 text-[13px] font-medium text-emerald-50 cursor-pointer';
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">
+                        ${labels[i]}
+                    </span>
+                    <span class="leading-snug">${opt}</span>
+                `;
+                btn.onclick = () => selectAnswer(i, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            refreshIcons();
+        }
+
+        // Handle Answer Selection
+        function selectAnswer(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const qObj = questions[currentIdx];
+            const buttons = optionsContainer.querySelectorAll('button');
+
+            // Disable all options
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === qObj.ans) {
+                score++;
+                scoreLiveEl.textContent = score;
+                selectedBtn.classList.add('option-correct');
+                selectedBtn.innerHTML += `<i data-lucide="check-circle" class="w-5 h-5 text-white ml-auto shrink-0"></i>`;
+            } else {
+                selectedBtn.classList.add('option-wrong');
+                selectedBtn.innerHTML += `<i data-lucide="x-circle" class="w-5 h-5 text-white ml-auto shrink-0"></i>`;
+                
+                // Highlight correct answer
+                const correctBtn = buttons[qObj.ans];
+                correctBtn.classList.add('option-correct');
+                correctBtn.innerHTML += `<i data-lucide="check-circle" class="w-5 h-5 text-white ml-auto shrink-0"></i>`;
+
+                // Record wrong question for review
+                wrongQuestions.push({
+                    num: currentIdx + 1,
+                    q: qObj.q,
+                    yourAns: qObj.options[selectedIndex],
+                    correctAns: qObj.options[qObj.ans],
+                    exp: qObj.exp
+                });
+            }
+
+            // Show Explanation
+            explanationText.textContent = qObj.exp;
+            explanationBox.classList.remove('hidden');
+
+            // Show Next/Finish Button
+            nextBtnText.textContent = (currentIdx === questions.length - 1) ? 'परिणाम देखें' : 'अगला प्रश्न';
+            nextBtn.classList.remove('hidden');
+            nextBtn.classList.add('flex');
+
+            refreshIcons();
+        }
+
+        // Next Question
+        function nextQuestion() {
+            if (currentIdx < questions.length - 1) {
+                currentIdx++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show Final Results & Wrong Questions Review
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            quizScreen.classList.remove('flex');
+            resultScreen.classList.remove('hidden');
+            resultScreen.classList.add('flex');
+
+            const wrongCount = questions.length - score;
+            document.getElementById('final-correct').textContent = score;
+            document.getElementById('final-wrong').textContent = wrongCount;
+            document.getElementById('wrong-badge').textContent = wrongCount;
+
+            const resultMsg = document.getElementById('result-msg');
+            if (score >= 45) {
+                resultMsg.textContent = "अद्भुत प्रदर्शन! इस अध्याय पर आपकी पकड़ बेहतरीन है।";
+            } else if (score >= 30) {
+                resultMsg.textContent = "बहुत अच्छा! गलत प्रश्नों की समीक्षा करके 50/50 लाएं।";
+            } else {
+                resultMsg.textContent = "अच्छा प्रयास! नीचे दिए गए गलत प्रश्नों से कॉन्सेप्ट क्लियर करें।";
+            }
+
+            const wrongList = document.getElementById('wrong-list');
+            wrongList.innerHTML = '';
+
+            if (wrongQuestions.length === 0) {
+                wrongList.innerHTML = `
+                    <div class="text-center py-6 text-emerald-300 text-xs font-semibold">
+                        <i data-lucide="party-popper" class="w-8 h-8 mx-auto mb-2 text-emerald-400"></i>
+                        बधाई हो! आपका एक भी प्रश्न गलत नहीं हुआ।
+                    </div>
+                `;
+            } else {
+                wrongQuestions.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-emerald-950/60 border border-rose-500/30 rounded-2xl p-3 text-xs';
+                    card.innerHTML = `
+                        <p class="font-bold text-white mb-2 leading-snug">प्र. ${item.num}: ${item.q}</p>
+                        <div class="flex flex-col gap-1 mb-2">
+                            <p class="text-rose-300 flex items-start gap-1.5">
+                                <i data-lucide="x" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>आपका उत्तर: <b>${item.yourAns}</b></span>
+                            </p>
+                            <p class="text-emerald-300 flex items-start gap-1.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
+                                <span>सही उत्तर: <b>${item.correctAns}</b></span>
+                            </p>
+                        </div>
+                        <p class="text-[11px] text-emerald-100/90 bg-emerald-900/40 p-2 rounded-xl border border-emerald-500/20 leading-relaxed">
+                            <b class="text-emerald-300">व्याख्या:</b> ${item.exp}
+                        </p>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+
+            refreshIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            startQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial Icon Load
+        window.onload = refreshIcons;
+    </script>
+</body>
+</html>
