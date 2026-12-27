@@ -3,142 +3,467 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Class 12th Maths — All Chapters Notes & PDFs</title>
+<title>Class 12th Maths</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
-  body { background: #090d16; color: #f8fafc; padding: 14px; padding-bottom: 45px; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-  /* VIP Header */
+  body {
+    background: #090d16;
+    color: #f8fafc;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 88px;
+  }
+
+  /* App Wrapper */
+  .app {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  /* Top App Bar (Home) */
   .header {
-    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
-    padding: 20px 16px; border-radius: 18px; text-align: center;
-    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.4); margin-bottom: 14px;
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
+    padding: 18px 16px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 26px rgba(124, 58, 237, 0.32);
+    margin-bottom: 14px;
   }
-  .header h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.4px; }
-  .header p { font-size: 12.5px; opacity: 0.94; margin-top: 5px; }
+  .h-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .header h1 { font-size: 19px; font-weight: 800; letter-spacing: 0.2px; }
+  .header p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
 
-  /* Live Search Bar */
+  /* Search Input */
+  .search-wrap { position: relative; margin-bottom: 14px; }
+  .search-wrap svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+  }
   .search-box {
-    width: 100%; padding: 13px 16px; border-radius: 14px;
-    background: #131b2e; border: 1.5px solid #26324d; color: #fff;
-    font-size: 14px; margin-bottom: 16px; outline: none; transition: 0.2s;
+    width: 100%;
+    padding: 13px 14px 13px 42px;
+    border-radius: 14px;
+    background: #131b2e;
+    border: 1.5px solid #222e47;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
   }
-  .search-box:focus { border-color: #818cf8; box-shadow: 0 0 12px rgba(99, 102, 241, 0.25); }
+  .search-box:focus { border-color: #6366f1; }
 
-  /* Chapter Card */
+  /* Chapter List Card */
   .card {
-    background: #131b2e; border: 1px solid #1e293b; border-radius: 16px;
-    padding: 15px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.28);
-  }
-  .card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .ch-num {
-    background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);
-    font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px; flex-shrink: 0;
-  }
-  .ch-title { font-size: 15px; font-weight: 700; color: #f1f5f9; line-height: 1.38; }
-
-  /* Progress Bar */
-  .p-wrap { display: none; margin-bottom: 10px; }
-  .p-info { display: flex; justify-content: space-between; font-size: 11.5px; color: #38bdf8; font-weight: 700; margin-bottom: 4px; }
-  .p-bar { width: 100%; height: 6px; background: #1e293b; border-radius: 10px; overflow: hidden; }
-  .p-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width 0.15s; }
-
-  /* Buttons */
-  .btn-row { display: flex; gap: 10px; }
-  button {
-    flex: 1; padding: 11px; border: none; border-radius: 11px;
-    font-size: 13.5px; font-weight: 700; color: #fff; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: #131b2e;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
     transition: transform 0.12s;
   }
-  button:active { transform: scale(0.96); }
+  .card:active { transform: scale(0.98); }
+
+  .ch-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ch-info { flex: 1; min-width: 0; }
+  .ch-hi { font-size: 14.5px; font-weight: 700; color: #f1f5f9; line-height: 1.3; }
+  .ch-en {
+    font-size: 11.5px;
+    color: #94a3b8;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn-inst {
+    border: none;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .btn-inst:active { transform: scale(0.94); }
+
+  /* Chapter Detail View */
+  #detailView { display: none; }
+
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .back-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid #24304a;
+    background: #131b2e;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .back-btn:active { transform: scale(0.92); }
+  .nav-title { font-size: 15px; font-weight: 700; color: #cbd5e1; }
+
+  /* Detail Hero */
+  .hero {
+    border-radius: 20px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .hero h2 { font-size: 20px; font-weight: 800; line-height: 1.25; }
+  .hero-en { font-size: 13px; opacity: 0.9; margin-top: 3px; }
+  .hero-desc {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    background: rgba(9, 13, 22, 0.24);
+    padding: 11px 13px;
+    border-radius: 12px;
+  }
+
+  /* Progress Box */
+  .p-wrap {
+    display: none;
+    background: #131b2e;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .p-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 7px;
+  }
+  .p-bar { width: 100%; height: 7px; background: #1e293b; border-radius: 10px; overflow: hidden; }
+  .p-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); transition: width 0.12s; }
+
+  /* Action Buttons */
+  .actions { display: flex; flex-direction: column; gap: 11px; }
+  .btn-row { display: flex; gap: 10px; }
+
+  .act-btn {
+    flex: 1;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+  .act-btn:active { transform: scale(0.97); }
+  .act-btn:disabled { opacity: 0.65; }
+
   .btn-dl { background: linear-gradient(135deg, #4f46e5, #ec4899); }
-  .btn-dl:disabled { opacity: 0.65; }
   .btn-op { background: linear-gradient(135deg, #10b981, #059669); display: none; }
+  .btn-re {
+    width: 50px;
+    flex: none;
+    background: #131b2e;
+    border: 1px solid #26324d;
+    display: none;
+  }
+  .btn-quiz { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+
+  /* Floating Chat Bubble */
+  .chat-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #db2777);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(219, 39, 119, 0.42);
+    cursor: pointer;
+    z-index: 99;
+  }
+  .chat-fab:active { transform: scale(0.92); }
 </style>
 </head>
 <body>
 
-<div class="header">
-  <h1>📐 Class 12th Maths — Notes</h1>
-  <p>NCERT सभी 13 अध्यायों के संपूर्ण नोट्स व हल (UP / CBSE Board)</p>
+<div class="app">
+
+  <!-- HOME VIEW -->
+  <div id="homeView">
+    <div class="header">
+      <div class="h-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19h16L12 4 4 19z"></path>
+          <path d="M9.5 14h5"></path>
+        </svg>
+      </div>
+      <div>
+        <h1>Class 12th Maths</h1>
+        <p>NCERT All 13 Chapters</p>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-box" id="search" placeholder="अध्याय खोजें (जैसे: अवकलन, समाकलन, आव्यूह)..." oninput="filterCh()">
+    </div>
+
+    <div id="list"></div>
+  </div>
+
+  <!-- CHAPTER DETAIL VIEW -->
+  <div id="detailView">
+    <div class="top-nav">
+      <button class="back-btn" onclick="goHome()" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+      <div class="nav-title" id="navTitle">Chapter</div>
+    </div>
+
+    <div class="hero" id="heroBox">
+      <span class="hero-badge" id="dCh">CH 01</span>
+      <h2 id="dHi">संबंध एवं फलन</h2>
+      <div class="hero-en" id="dEn">Relations and Functions</div>
+      <div class="hero-desc" id="dDesc"></div>
+    </div>
+
+    <div class="p-wrap" id="pWrap">
+      <div class="p-info">
+        <span id="pMb">0.00 MB</span>
+        <span id="pPct">0%</span>
+      </div>
+      <div class="p-bar"><div class="p-fill" id="pFill"></div></div>
+    </div>
+
+    <div class="actions">
+      <div class="btn-row">
+        <button class="act-btn btn-dl" id="btnDl" onclick="startDL()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="dlTxt">Download PDF</span>
+        </button>
+
+        <button class="act-btn btn-op" id="btnOp" onclick="openPDF()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Open PDF</span>
+        </button>
+
+        <button class="act-btn btn-re" id="btnRe" onclick="startDL()" aria-label="Re-Download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+      </div>
+
+      <button class="act-btn btn-quiz" onclick="openQuiz()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <span>MCQ Quiz</span>
+      </button>
+    </div>
+  </div>
+
 </div>
 
-<input type="text" class="search-box" id="search" placeholder="🔍 अध्याय खोजें (जैसे: अवकलन, समाकलन, आव्यूह)..." onkeyup="filterCh()">
-
-<div id="list"></div>
+<!-- FLOATING CHAT BUBBLE -->
+<button class="chat-fab" onclick="location.href='chat.html'" aria-label="Chat">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+  </svg>
+</button>
 
 <script>
-// 👇 Class 12th Maths के सभी 13 Chapters (बस अपनी PDF फ़ाइल का नाम या लिंक बदलें):
 const chapters = [
-  { ch: "CH 01", name: "संबंध एवं फलन (Relations and Functions)", file: "ch1.pdf" },
-  { ch: "CH 02", name: "प्रतिलोम त्रिकोणमितीय फलन (Inverse Trigonometric Functions)", file: "maths_ch2.pdf" },
-  { ch: "CH 03", name: "आव्यूह (Matrices)", file: "maths_ch3.pdf" },
-  { ch: "CH 04", name: "सारणिक (Determinants)", file: "maths_ch4.pdf" },
-  { ch: "CH 05", name: "सांतत्य तथा अवकलनीयता (Continuity and Differentiability)", file: "maths_ch5.pdf" },
-  { ch: "CH 06", name: "अवकलज के अनुप्रयोग (Application of Derivatives)", file: "maths_ch6.pdf" },
-  { ch: "CH 07", name: "समाकलन (Integrals)", file: "maths_ch7.pdf" },
-  { ch: "CH 08", name: "समाकलनों के अनुप्रयोग (Application of Integrals)", file: "maths_ch8.pdf" },
-  { ch: "CH 09", name: "अवकल समीकरण (Differential Equations)", file: "maths_ch9.pdf" },
-  { ch: "CH 10", name: "सदिश बीजगणित (Vector Algebra)", file: "maths_ch10.pdf" },
-  { ch: "CH 11", name: "त्रि-विमीय ज्यामिति (Three Dimensional Geometry)", file: "maths_ch11.pdf" },
-  { ch: "CH 12", name: "रैखिक प्रोग्रामन (Linear Programming)", file: "maths_ch12.pdf" },
-  { ch: "CH 13", name: "प्रायिकता (Probability)", file: "maths_ch13.pdf" }
+  { n: "01", ch: "CH 01", hi: "संबंध एवं फलन", en: "Relations and Functions", file: "ch1.pdf", quiz: "ch1quiz.html", g: "linear-gradient(135deg,#2563eb,#7c3aed)", desc: "तुल्यता संबंध, एकैकी व आच्छादक फलन, संयोजन और व्युत्क्रमणीय फलन।" },
+  { n: "02", ch: "CH 02", hi: "प्रतिलोम त्रिकोणमितीय फलन", en: "Inverse Trigonometric Functions", file: "maths_ch2.pdf", quiz: "ch2quiz.html", g: "linear-gradient(135deg,#0284c7,#2563eb)", desc: "मुख्य मान शाखा, प्रांत व परिसर और प्रतिलोम त्रिकोणमितीय फलनों के गुणधर्म।" },
+  { n: "03", ch: "CH 03", hi: "आव्यूह", en: "Matrices", file: "maths_ch3.pdf", quiz: "ch3quiz.html", g: "linear-gradient(135deg,#059669,#0d9488)", desc: "आव्यूह के प्रकार, संक्रियाएं, परिवर्त, सममित व विषम सममित आव्यूह और व्युत्क्रम।" },
+  { n: "04", ch: "CH 04", hi: "सारणिक", en: "Determinants", file: "maths_ch4.pdf", quiz: "ch4quiz.html", g: "linear-gradient(135deg,#7c3aed,#c026d3)", desc: "सारणिक प्रसार, त्रिभुज का क्षेत्रफल, सहखंडज और रैखिक समीकरण निकाय का हल।" },
+  { n: "05", ch: "CH 05", hi: "सांतत्य तथा अवकलनीयता", en: "Continuity and Differentiability", file: "maths_ch5.pdf", quiz: "ch5quiz.html", g: "linear-gradient(135deg,#ea580c,#f59e0b)", desc: "सांतत्य, श्रृंखला नियम, लघुगणकीय व प्राचलिक अवकलन और द्वितीय कोटि अवकलज।" },
+  { n: "06", ch: "CH 06", hi: "अवकलज के अनुप्रयोग", en: "Application of Derivatives", file: "maths_ch6.pdf", quiz: "ch6quiz.html", g: "linear-gradient(135deg,#db2777,#f43f5e)", desc: "परिवर्तन की दर, वर्धमान व ह्रासमान फलन तथा उच्चतम एवं निम्नतम मान।" },
+  { n: "07", ch: "CH 07", hi: "समाकलन", en: "Integrals", file: "maths_ch7.pdf", quiz: "ch7quiz.html", g: "linear-gradient(135deg,#4f46e5,#2563eb)", desc: "अनिश्चित व निश्चित समाकलन, प्रतिस्थापन, आंशिक भिन्न और खंडशः समाकलन।" },
+  { n: "08", ch: "CH 08", hi: "समाकलनों के अनुप्रयोग", en: "Application of Integrals", file: "maths_ch8.pdf", quiz: "ch8quiz.html", g: "linear-gradient(135deg,#0891b2,#0284c7)", desc: "वृत्त, परवलय, दीर्घवृत्त व सरल रेखाओं से घिरे क्षेत्र का क्षेत्रफल।" },
+  { n: "09", ch: "CH 09", hi: "अवकल समीकरण", en: "Differential Equations", file: "maths_ch9.pdf", quiz: "ch9quiz.html", g: "linear-gradient(135deg,#059669,#10b981)", desc: "कोटि व घात, व्यापक व विशिष्ट हल, समघातीय और रैखिक अवकल समीकरण।" },
+  { n: "10", ch: "CH 10", hi: "सदिश बीजगणित", en: "Vector Algebra", file: "maths_ch10.pdf", quiz: "ch10quiz.html", g: "linear-gradient(135deg,#6d28d9,#4f46e5)", desc: "सदिश के प्रकार, दिक्-कोसाइन, अदिश गुणनफल और सदिश गुणनफल।" },
+  { n: "11", ch: "CH 11", hi: "त्रि-विमीय ज्यामिति", en: "Three Dimensional Geometry", file: "maths_ch11.pdf", quiz: "ch11quiz.html", g: "linear-gradient(135deg,#d97706,#ea580c)", desc: "रेखा के दिक्-अनुपात, सदिश व कार्तीय समीकरण और दो रेखाओं के बीच न्यूनतम दूरी।" },
+  { n: "12", ch: "CH 12", hi: "रैखिक प्रोग्रामन", en: "Linear Programming", file: "maths_ch12.pdf", quiz: "ch12quiz.html", g: "linear-gradient(135deg,#e11d48,#db2777)", desc: "रैखिक प्रोग्रामन समस्या का ग्राफीय हल, सुसंगत क्षेत्र और अधिकतम व न्यूनतम मान।" },
+  { n: "13", ch: "CH 13", hi: "प्रायिकता", en: "Probability", file: "maths_ch13.pdf", quiz: "ch13quiz.html", g: "linear-gradient(135deg,#2563eb,#db2777)", desc: "सप्रतिबंध प्रायिकता, गुणन नियम, स्वतंत्र घटनाएं और बेज प्रमेय।" }
 ];
 
+let cur = 0;
 const listBox = document.getElementById("list");
+const homeView = document.getElementById("homeView");
+const detailView = document.getElementById("detailView");
 
 function render(items) {
-  listBox.innerHTML = "";
-  items.forEach((item) => {
-    const i = chapters.indexOf(item);
-    const isSaved = localStorage.getItem("maths_saved_" + i) === "true";
-
-    listBox.innerHTML += `
-      <div class="card">
-        <div class="card-top">
-          <span class="ch-num">${item.ch}</span>
-          <div class="ch-title">${item.name}</div>
+  listBox.innerHTML = items.map(c => {
+    const i = chapters.indexOf(c);
+    return `
+      <div class="card" onclick="openCh(${i})">
+        <div class="ch-num" style="background:${c.g}">${c.n}</div>
+        <div class="ch-info">
+          <div class="ch-hi">${c.hi}</div>
+          <div class="ch-en">${c.en}</div>
         </div>
-        <div class="p-wrap" id="pw${i}">
-          <div class="p-info"><span>Downloading to Device...</span><span id="pt${i}">0%</span></div>
-          <div class="p-bar"><div class="p-fill" id="pf${i}"></div></div>
-        </div>
-        <div class="btn-row">
-          <button class="btn-dl" id="dl${i}" onclick="startDL(${i})">${isSaved ? "🔄 Re-Download" : "⬇️ Download PDF"}</button>
-          <button class="btn-op" id="op${i}" style="display:${isSaved ? 'flex' : 'none'}" onclick="openPDF(${i})">📖 Open PDF</button>
-        </div>
+        <button class="btn-inst" onclick="event.stopPropagation();openCh(${i})">
+          Instant
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
       </div>`;
-  });
+  }).join("");
 }
 
 render(chapters);
 
 function filterCh() {
   const q = document.getElementById("search").value.toLowerCase();
-  render(chapters.filter(c => c.name.toLowerCase().includes(q) || c.ch.toLowerCase().includes(q)));
+  render(chapters.filter(c => c.hi.toLowerCase().includes(q) || c.en.toLowerCase().includes(q) || c.ch.toLowerCase().includes(q)));
 }
 
-async function startDL(i) {
-  const dlBtn = document.getElementById("dl" + i);
-  const opBtn = document.getElementById("op" + i);
-  const pw = document.getElementById("pw" + i);
-  const pt = document.getElementById("pt" + i);
-  const pf = document.getElementById("pf" + i);
+function openCh(i) {
+  cur = i;
+  const c = chapters[i];
+  document.getElementById("navTitle").textContent = c.ch;
+  document.getElementById("heroBox").style.background = c.g;
+  document.getElementById("dCh").textContent = c.ch;
+  document.getElementById("dHi").textContent = c.hi;
+  document.getElementById("dEn").textContent = c.en;
+  document.getElementById("dDesc").textContent = c.desc;
+  syncBtns();
+  homeView.style.display = "none";
+  detailView.style.display = "block";
+  window.scrollTo(0, 0);
+}
 
-  const rawFile = chapters[i].file;
+function goHome() {
+  detailView.style.display = "none";
+  homeView.style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+function syncBtns() {
+  const saved = localStorage.getItem("maths_saved_" + cur) === "true";
+  document.getElementById("pWrap").style.display = "none";
+  document.getElementById("btnDl").disabled = false;
+  document.getElementById("dlTxt").textContent = "Download PDF";
+  document.getElementById("btnDl").style.display = saved ? "none" : "flex";
+  document.getElementById("btnOp").style.display = saved ? "flex" : "none";
+  document.getElementById("btnRe").style.display = saved ? "flex" : "none";
+}
+
+async function startDL() {
+  const dlBtn = document.getElementById("btnDl");
+  const dlTxt = document.getElementById("dlTxt");
+  const opBtn = document.getElementById("btnOp");
+  const reBtn = document.getElementById("btnRe");
+  const pw = document.getElementById("pWrap");
+  const pm = document.getElementById("pMb");
+  const pt = document.getElementById("pPct");
+  const pf = document.getElementById("pFill");
+
+  const rawFile = chapters[cur].file;
   const fullUrl = rawFile.startsWith("http") ? rawFile : window.location.href.replace(/[^/]*$/, "") + rawFile;
   const fileName = rawFile.split("/").pop();
 
-  // 1. Kodular के Download1 को असली फ़ाइल सेव करने का सिग्नल भेजना
+  // 1. Kodular Download1 को असली फ़ाइल सेव करने का सिग्नल
   if (window.AppInventor) {
     window.AppInventor.setWebViewString(fileName + "|" + fullUrl);
   }
 
-  // 2. लाइव % प्रोग्रेस बार दिखाना
+  // 2. लाइव % और MB प्रोग्रेस
+  dlBtn.style.display = "flex";
+  opBtn.style.display = "none";
+  reBtn.style.display = "none";
   dlBtn.disabled = true;
-  dlBtn.innerText = "⏳ Saving...";
+  dlTxt.textContent = "Downloading...";
   pw.style.display = "block";
+  pm.textContent = "0.00 MB";
+  pt.textContent = "0%";
+  pf.style.width = "0%";
 
   try {
     const res = await fetch(fullUrl);
@@ -150,36 +475,46 @@ async function startDL(i) {
       const { done, value } = await reader.read();
       if (done) break;
       loaded += value.length;
+      const lMB = (loaded / 1048576).toFixed(2);
       if (total) {
+        const tMB = (total / 1048576).toFixed(2);
         const pct = Math.min(100, Math.round((loaded / total) * 100));
-        pt.innerText = pct + "%";
+        pt.textContent = pct + "%";
+        pm.textContent = lMB + " / " + tMB + " MB";
         pf.style.width = pct + "%";
+      } else {
+        pm.textContent = lMB + " MB";
       }
     }
   } catch (e) {}
 
-  // 3. डिवाइस की मेमोरी (localStorage) में हमेशा के लिए सेव करना
-  localStorage.setItem("maths_saved_" + i, "true");
-
-  pt.innerText = "100% Saved ✅";
+  // 3. Local Save
+  localStorage.setItem("maths_saved_" + cur, "true");
+  pt.textContent = "100%";
   pf.style.width = "100%";
-  dlBtn.innerText = "🔄 Re-Download";
   dlBtn.disabled = false;
+  dlBtn.style.display = "none";
   opBtn.style.display = "flex";
+  reBtn.style.display = "flex";
 }
 
-function openPDF(i) {
-  // Kodular को फ़ाइल के नाम के साथ OPEN सिग्नल भेजना ताकि बिना दोबारा डाउनलोड किए खुले
-  const fileName = chapters[i].file.split("/").pop();
+function openPDF() {
+  const fileName = chapters[cur].file.split("/").pop();
   if (window.AppInventor) {
     window.AppInventor.setWebViewString("OPEN|" + fileName);
+  } else {
+    window.open(chapters[cur].file, "_blank");
   }
 }
 
-// Pull-to-Refresh (ऊपर से नीचे खींचने पर रिफ्रेश)
+function openQuiz() {
+  location.href = chapters[cur].quiz;
+}
+
+// Pull-to-Refresh
 let sy = 0;
-document.addEventListener("touchstart", e => { if (window.scrollY === 0) sy = e.touches[0].pageY; }, {passive: true});
-document.addEventListener("touchend", e => { if (window.scrollY === 0 && (e.changedTouches[0].pageY - sy) > 130) location.reload(); }, {passive: true});
+document.addEventListener("touchstart", e => { if (window.scrollY === 0) sy = e.touches[0].pageY; }, { passive: true });
+document.addEventListener("touchend", e => { if (window.scrollY === 0 && (e.changedTouches[0].pageY - sy) > 130) location.reload(); }, { passive: true });
 </script>
 </body>
 </html>
